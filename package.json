@@ -1,0 +1,19 @@
+{
+  "name": "dayjar",
+  "version": "1.0.0",
+  "description": "A local-first memory jar for one short reflection a day.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "dayjar": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs serve",
+    "mcp": "node src/cli.mjs mcp",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
