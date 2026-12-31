@@ -249,6 +249,10 @@ export function createTodayView({ openMemory, onChanged }) {
           value: state.draft.note,
           oninput: (event) => {
             const nextNote = event.target.value
+            const wasPinned =
+              state.draft.date !== null &&
+              (state.draft.date !== today.date ||
+                state.draft.promptQuestion !== (openQuestionOf(today)?.promptQuestion ?? null))
             if (nextNote !== '' && state.draft.date === null) {
               state.draft.date = today.date
               state.draft.promptQuestion = checkIn?.promptQuestion ?? null
@@ -261,6 +265,10 @@ export function createTodayView({ openMemory, onChanged }) {
             state.draft.note = nextNote
             button.disabled = !state.draft.note.trim()
             save()
+            if (nextNote === '' && wasPinned) {
+              renderReflection()
+              document.getElementById('note')?.focus()
+            }
           },
           onkeydown: (event) => {
             if (event.key !== 'Enter' || !(event.metaKey || event.ctrlKey)) return
