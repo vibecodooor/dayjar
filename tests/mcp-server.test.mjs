@@ -142,7 +142,7 @@ describe('handler', () => {
 
 /** Speaks newline-delimited JSON-RPC to a real child process. */
 function connect(t, args) {
-  const child = spawn(process.execPath, args, {
+  const child = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', ...args], {
     env: { ...process.env, DAYJAR_DATA_DIR: dataDir },
   })
   t.after(() => child.kill())

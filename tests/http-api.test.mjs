@@ -268,7 +268,7 @@ describe('static files', () => {
 
 describe('command line', { timeout: 20_000 }, () => {
   const run = (t, args, env = {}) => {
-    const child = spawn(process.execPath, [cliPath, ...args], {
+    const child = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', cliPath, ...args], {
       env: { ...process.env, DAYJAR_DATA_DIR: path.join(root, 'cli'), ...env },
     })
     t.after(() => child.kill())
