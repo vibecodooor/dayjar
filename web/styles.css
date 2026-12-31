@@ -473,35 +473,19 @@ main {
   transition: transform 260ms var(--out);
 }
 
-.slip-shadow {
-  fill: #3b3322;
-  opacity: 0.13;
+.slip-back {
+  fill: color-mix(in srgb, var(--slip-edge) 78%, #26332f);
 }
 
-.slip-back {
-  fill: var(--slip-edge);
-  opacity: 0.85;
+.slip-page {
+  fill: var(--slip);
 }
 
 .slip-face {
-  fill: var(--slip);
-  stroke: var(--slip-edge);
-  stroke-opacity: 0.75;
-  stroke-width: 0.8;
-}
-
-.slip-ink {
-  fill: none;
-  stroke: var(--ink);
-  stroke-opacity: 0.16;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-}
-
-.slip-crease {
-  stroke: #fff;
-  stroke-width: 1.6;
-  stroke-linecap: round;
+  fill: color-mix(in srgb, var(--slip-edge) var(--depth), var(--slip));
+  stroke: #26332f;
+  stroke-opacity: 0.22;
+  stroke-width: 0.5;
 }
 
 .slip[data-hover] .slip-face,

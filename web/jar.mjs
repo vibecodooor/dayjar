@@ -11,9 +11,15 @@ const RIGHT = 300
 const REACH = 34
 
 const INTERIOR =
-  'M92 100 C92 126 57 130 57 172 L57 350 C57 384 76 398 108 400 Q180 408 252 400 C284 398 303 384 303 350 L303 172 C303 130 268 126 268 100 Z'
+  'M92 104 C92 128 57 136 57 188 L57 346 C57 380 80 393 112 397 Q180 405 248 397 C280 393 303 380 303 346 L303 188 C303 136 268 128 268 104 Z'
 const OUTLINE =
-  'M84 100 C84 122 46 128 46 170 L46 354 C46 392 70 408 106 410 Q180 418 254 410 C290 408 314 392 314 354 L314 170 C314 128 276 122 276 100 Z'
+  'M88 104 C88 124 46 132 46 186 L46 340 C46 390 74 408 112 414 Q180 424 248 414 C286 408 314 390 314 340 L314 186 C314 132 272 124 272 104 Z'
+const RIM =
+  'M76 94 C76 85 79 82 85 82 A97 12.5 0 0 0 275 82 C281 82 284 85 284 94 C284 103 281 107 275 107 A97 13.5 0 0 1 85 107 C79 107 76 103 76 94 Z'
+// The seal tears between the glass and the lid. Both edges match, so the tear only shows once it opens.
+const SEAL =
+  'M152 82.6 L158 84.6 L166 82.1 L174 85.1 L182 82.6 L190 85.1 L197 82.1 L203 84.6 L208 82.6 V161 Q208 166 203 166 H157 Q152 166 152 161 Z'
+const LID_TEAR = 'V83 L203 85 L197 82.5 L190 85.5 L182 83 L174 85.5 L166 82.5 L158 85 L152 83 Z'
 
 function seededRandom(seed) {
   let state = seed
@@ -67,144 +73,277 @@ function svg(name, attributes = {}, ...children) {
   return element
 }
 
+/** One closed, uneven spot. Cork is a pressed heap of these. */
+function spot(random, x, y, width, height) {
+  const corners = Array.from({ length: 5 }, (_, index) => {
+    const turn = ((index + random() * 0.7) / 5) * Math.PI * 2
+    const reach = 0.65 + random() * 0.5
+    return [x + Math.cos(turn) * width * reach, y + Math.sin(turn) * height * reach]
+  })
+  const between = ([ax, ay], [bx, by]) => `${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2).toFixed(1)}`
+  const curves = corners.map((corner, index) => {
+    const [cx, cy] = corner
+    return `Q${cx.toFixed(1)} ${cy.toFixed(1)} ${between(corner, corners[(index + 1) % 5])}`
+  })
+  return `M${between(corners[4], corners[0])}${curves.join('')}Z`
+}
+
+/** Spots that wrap around the lid and get narrower towards its sides. */
+function corkSpots(random, count, size) {
+  const around = (radius, top, bottom) => {
+    const turn = (random() - 0.5) * 2.9
+    const width = size * (0.4 + random() * 0.6)
+    const y = top + random() * (bottom - top) + 12 * Math.cos(turn)
+    return spot(random, 180 + (radius - 4) * Math.sin(turn), y, Math.max(0.5, width * Math.cos(turn)), width * 0.8)
+  }
+  const onTop = () => {
+    const turn = random() * Math.PI * 2
+    const reach = Math.sqrt(random()) * 0.92
+    const width = size * (0.4 + random() * 0.6)
+    return spot(random, 180 + 86 * reach * Math.cos(turn), 40 + 10 * reach * Math.sin(turn), width, width * 0.2)
+  }
+  return Array.from({ length: count }, (_, index) => {
+    if (index % 5 < 2) return onTop()
+    return index % 5 < 4 ? around(91, 43, 70) : around(82, 80, 104)
+  }).join('')
+}
+
+const CORK = seededRandom(27)
+const CORK_LIGHT = corkSpots(CORK, 170, 4.6)
+const CORK_DARK = corkSpots(CORK, 200, 4)
+const CORK_FLECKS = corkSpots(CORK, 200, 1.5)
+const CORK_PITS = corkSpots(CORK, 60, 1.5)
+
+/** The dark bend of thick glass at the lower left corner, in thin layers so that its edge is soft. */
+const HEEL = Array.from({ length: 11 }, (_, layer) => {
+  const depth = 3 + layer * 1.6
+  const inner = `C152 418 134 ${416 - depth * 0.3} ${114 + depth * 0.4} ${414 - depth} C${76 + depth} ${407 - depth} ${46 + depth * 1.1} ${388 - depth} 46 ${336 - depth} Z`
+  const opacity = layer === 0 ? 0.7 : 0.26 - layer * 0.02
+  return `<path d="M46 ${336 - depth} L46 340 C46 390 74 408 112 414 Q146 419 180 419 ${inner}" opacity="${opacity.toFixed(2)}"/>`
+}).join('')
+
+// The light comes from the upper left, so edges darken and shadows fall to the lower right.
 const drawing = (id) => `
   <defs>
     <clipPath id="${id}-inside"><path d="${INTERIOR} M92 -140 H268 V104 H92 Z"/></clipPath>
-    <clipPath id="${id}-glass"><path d="${OUTLINE}"/></clipPath>
-    <radialGradient id="${id}-ground">
-      <stop offset="0" stop-color="#4b3d26" stop-opacity=".34"/>
-      <stop offset=".55" stop-color="#4b3d26" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#4b3d26" stop-opacity="0"/>
+    <radialGradient id="${id}-shadow">
+      <stop offset="0" stop-color="#3f3524" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#4b3f2b" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#4b3f2b" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="${id}-glow">
-      <stop offset="0" stop-color="#fffdf6" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#fffdf6" stop-opacity="0"/>
+    <radialGradient id="${id}-contact">
+      <stop offset="0" stop-color="#1f211b" stop-opacity=".6"/>
+      <stop offset=".72" stop-color="#1f211b" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#1f211b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="${id}-caustic">
+      <stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#fff6e6" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff6e6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="${id}-back" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
-      <stop offset=".6" stop-color="#f7f8f4" stop-opacity=".42"/>
-      <stop offset="1" stop-color="#dfe5dd" stop-opacity=".62"/>
+      <stop offset="0" stop-color="#7f9a90" stop-opacity=".2"/>
+      <stop offset=".45" stop-color="#8fa79d" stop-opacity=".13"/>
+      <stop offset=".8" stop-color="#c3d0c9" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#6f8a80" stop-opacity=".3"/>
     </linearGradient>
-    <linearGradient id="${id}-walls">
-      <stop offset="0" stop-color="#2d5a4a" stop-opacity=".34"/>
-      <stop offset=".035" stop-color="#7c9a8c" stop-opacity=".2"/>
-      <stop offset=".1" stop-color="#ffffff" stop-opacity=".3"/>
-      <stop offset=".22" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset=".78" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset=".91" stop-color="#5d8070" stop-opacity=".1"/>
-      <stop offset=".965" stop-color="#ffffff" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#2d5a4a" stop-opacity=".36"/>
+    <linearGradient id="${id}-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f776e" stop-opacity=".3"/>
+      <stop offset=".6" stop-color="#dbe4de" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".7"/>
     </linearGradient>
-    <linearGradient id="${id}-frost" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/>
-      <stop offset=".3" stop-color="#ffffff" stop-opacity=".1"/>
-      <stop offset=".82" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset=".94" stop-color="#ffffff" stop-opacity=".34"/>
-      <stop offset="1" stop-color="#7f9c8e" stop-opacity=".42"/>
+    <linearGradient id="${id}-body">
+      <stop offset="0" stop-color="#22332d" stop-opacity=".34"/>
+      <stop offset=".022" stop-color="#4d655c" stop-opacity=".12"/>
+      <stop offset=".045" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".07" stop-color="#31463e" stop-opacity=".2"/>
+      <stop offset=".2" stop-color="#31463e" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#22332d" stop-opacity="0"/>
+      <stop offset=".93" stop-color="#22332d" stop-opacity=".26"/>
+      <stop offset=".958" stop-color="#ffffff" stop-opacity=".42"/>
+      <stop offset=".98" stop-color="#4d655c" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#22332d" stop-opacity=".4"/>
     </linearGradient>
-    <linearGradient id="${id}-shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
-      <stop offset=".5" stop-color="#ffffff" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity=".05"/>
+    <linearGradient id="${id}-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26352f" stop-opacity=".62"/>
+      <stop offset=".3" stop-color="#3a4c45" stop-opacity=".42"/>
+      <stop offset=".68" stop-color="#33453e" stop-opacity=".4"/>
+      <stop offset=".9" stop-color="#121a17" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#26352f" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="${id}-heel" gradientUnits="userSpaceOnUse" x1="46" y1="322" x2="170" y2="424">
+      <stop offset="0" stop-color="#141c19" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#141c19" stop-opacity=".62"/>
+      <stop offset=".62" stop-color="#141c19" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#141c19" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="${id}-pane" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".78"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="${id}-rim">
-      <stop offset="0" stop-color="#6d8b7d" stop-opacity=".62"/>
-      <stop offset=".12" stop-color="#ffffff" stop-opacity=".85"/>
-      <stop offset=".4" stop-color="#eef2ec" stop-opacity=".42"/>
-      <stop offset=".72" stop-color="#d4ded6" stop-opacity=".5"/>
-      <stop offset=".9" stop-color="#ffffff" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#6d8b7d" stop-opacity=".62"/>
+      <stop offset="0" stop-color="#131c18" stop-opacity=".78"/>
+      <stop offset=".018" stop-color="#2c3d36" stop-opacity=".42"/>
+      <stop offset=".045" stop-color="#5d766b" stop-opacity=".12"/>
+      <stop offset=".07" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset=".1" stop-color="#2c3d36" stop-opacity=".3"/>
+      <stop offset=".19" stop-color="#5d766b" stop-opacity=".08"/>
+      <stop offset=".78" stop-color="#5d766b" stop-opacity=".08"/>
+      <stop offset=".895" stop-color="#22312b" stop-opacity=".4"/>
+      <stop offset=".93" stop-color="#ffffff" stop-opacity=".66"/>
+      <stop offset=".96" stop-color="#5d766b" stop-opacity=".16"/>
+      <stop offset=".982" stop-color="#2c3d36" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#131c18" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="${id}-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".4"/>
+      <stop offset=".3" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#22332d" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#22332d" stop-opacity=".34"/>
     </linearGradient>
     <linearGradient id="${id}-cork">
-      <stop offset="0" stop-color="#a5855c"/>
-      <stop offset=".2" stop-color="#cfb088"/>
-      <stop offset=".42" stop-color="#dcc19c"/>
-      <stop offset=".75" stop-color="#c3a27a"/>
-      <stop offset="1" stop-color="#977650"/>
+      <stop offset="0" stop-color="#a98450"/>
+      <stop offset=".3" stop-color="#cfab73"/>
+      <stop offset=".55" stop-color="#c7a169"/>
+      <stop offset="1" stop-color="#8d6839"/>
     </linearGradient>
-    <linearGradient id="${id}-corktop" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ecd8ba"/>
-      <stop offset="1" stop-color="#d3b48c"/>
+    <linearGradient id="${id}-corktop" x1="0" y1="0" x2="1" y2=".3">
+      <stop offset="0" stop-color="#e0c290"/>
+      <stop offset="1" stop-color="#c29c65"/>
     </linearGradient>
-    <linearGradient id="${id}-fold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
-      <stop offset=".35" stop-color="#ffffff" stop-opacity=".1"/>
-      <stop offset="1" stop-color="#5c5138" stop-opacity=".13"/>
+    <linearGradient id="${id}-corkshade">
+      <stop offset="0" stop-color="#4a3013" stop-opacity=".3"/>
+      <stop offset=".22" stop-color="#4a3013" stop-opacity=".04"/>
+      <stop offset=".5" stop-color="#4a3013" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#3a240c" stop-opacity=".46"/>
     </linearGradient>
-    <filter id="${id}-soft" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <linearGradient id="${id}-under" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1a08" stop-opacity=".62"/>
+      <stop offset=".5" stop-color="#2b1a08" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#2b1a08" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="${id}-fold" x1="0" y1="0" x2=".12" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".25"/>
+      <stop offset=".07" stop-color="#ffffff" stop-opacity=".7"/>
+      <stop offset=".2" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset=".6" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1f2a2a" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="${id}-drop">
+      <stop offset="0" stop-color="#17211d" stop-opacity=".7"/>
+      <stop offset=".62" stop-color="#17211d" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#17211d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="${id}-paper">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".4"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6b5836" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="${id}-bend" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".04" stop-color="#6b5836" stop-opacity="0"/>
+      <stop offset=".11" stop-color="#6b5836" stop-opacity=".2"/>
+      <stop offset=".17" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".3" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".41" stop-color="#6b5836" stop-opacity=".3"/>
+      <stop offset=".48" stop-color="#ffffff" stop-opacity=".4"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6b5836" stop-opacity=".1"/>
+    </linearGradient>
   </defs>
 
-  <ellipse cx="196" cy="414" rx="190" ry="22" fill="url(#${id}-ground)"/>
-  <ellipse cx="180" cy="411" rx="126" ry="8" fill="#3d3220" opacity=".2" filter="url(#${id}-soft)"/>
-  <ellipse cx="196" cy="419" rx="70" ry="6" fill="url(#${id}-glow)"/>
+  <ellipse cx="216" cy="416" rx="172" ry="20" fill="url(#${id}-shadow)"/>
+  <ellipse cx="184" cy="414" rx="122" ry="11" fill="url(#${id}-contact)"/>
+  <ellipse cx="262" cy="422" rx="62" ry="6" fill="url(#${id}-caustic)"/>
 
   <path d="${OUTLINE}" fill="url(#${id}-back)"/>
-  <path d="M57 350 C57 384 76 398 108 400 Q180 408 252 400 C284 398 303 384 303 350 C303 368 256 380 180 380 C104 380 57 368 57 350 Z" fill="#cfd8cf" opacity=".5"/>
-  <ellipse cx="180" cy="89" rx="102" ry="10" fill="#e4e9e2" stroke="#86a194" stroke-opacity=".5"/>
+  <ellipse cx="180" cy="378" rx="116" ry="20" fill="url(#${id}-floor)"/>
+  <ellipse cx="180" cy="83" rx="102" ry="11" fill="#a9bcb3" fill-opacity=".34" stroke="#33453e" stroke-opacity=".5" stroke-width=".9"/>
+  <ellipse cx="180" cy="84" rx="91" ry="8.6" fill="#4d655c" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.2"/>
 
   <g clip-path="url(#${id}-inside)"><g class="jar-slips"></g></g>
 
   <g class="jar-lid">
-    <path d="M95 58 L101 116 Q180 127 259 116 L265 58 Z" fill="url(#${id}-cork)"/>
-    <path d="M88 40 L90 74 Q180 88 270 74 L272 40 Z" fill="url(#${id}-cork)"/>
-    <path d="M90 74 Q180 88 270 74 L269 79 Q180 93 91 79 Z" fill="#6b4f2e" opacity=".22"/>
+    <path d="M95 68 L100 109 A80 12.5 0 0 0 260 109 L265 68 Z" fill="url(#${id}-cork)"/>
+    <path d="M88 40 L89 70 Q89.3 74 92 75.5 A93 12 0 0 0 268 75.5 Q270.7 74 271 70 L272 40 Z" fill="url(#${id}-cork)"/>
     <ellipse cx="180" cy="40" rx="92" ry="11" fill="url(#${id}-corktop)"/>
-    <path d="M89 42 Q180 63 271 42" fill="none" stroke="#fff4df" stroke-opacity=".55" stroke-width="1.2"/>
-    <g class="jar-grain" fill="#7c5c37" opacity=".42"></g>
-    <path class="jar-seal" d="M152 30.4 H208 V83 L203 85 L197 82.5 L190 85.5 L182 83 L174 85.5 L166 82.5 L158 85 L152 83 Z"/>
+    <path d="${CORK_LIGHT}" fill="#f0d8a8" opacity=".34"/>
+    <path d="${CORK_DARK}" fill="#8f6731" opacity=".26"/>
+    <path d="${CORK_FLECKS}" fill="#75501f" opacity=".5"/>
+    <path d="${CORK_PITS}" fill="#3f260c" opacity=".78"/>
+    <path d="M95.6 76 L100 109 A80 12.5 0 0 0 260 109 L264.4 76 A93 12 0 0 1 95.6 76 Z" fill="url(#${id}-under)"/>
+    <path d="M88 40 L89 70 Q89.3 74 92 75.5 A93 12 0 0 0 268 75.5 Q270.7 74 271 70 L272 40 A92 11 0 0 1 88 40 Z" fill="url(#${id}-corkshade)"/>
+    <g class="jar-seal">
+      <path d="M152 30.4 H208 ${LID_TEAR}"/>
+      <path d="M152 50.4 Q180 52 208 50.4 ${LID_TEAR}" fill="url(#${id}-paper)"/>
+    </g>
   </g>
 
-  <path d="${OUTLINE}" fill="url(#${id}-frost)"/>
-  <path d="${OUTLINE}" fill="url(#${id}-walls)"/>
-  <path d="${OUTLINE}" fill="none" stroke="#5b7c6d" stroke-opacity=".5" stroke-width="1.3"/>
-  <path d="${INTERIOR}" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.6"/>
-  <g clip-path="url(#${id}-glass)">
-    <path d="M52 366 C66 398 120 404 180 404 C240 404 294 398 308 366" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" filter="url(#${id}-soft)"/>
-    <path d="M70 384 Q180 410 290 384" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4"/>
+  <path d="${OUTLINE}" fill="url(#${id}-body)"/>
+  <path fill-rule="evenodd" d="${OUTLINE} M90.2 104 C90.2 125.4 47.8 133.4 47.4 187 L47.4 339 C48 387 77 404.5 113 410.5 Q180 420.5 247 410.5 C283 404.5 312 387 312.6 339 L312.6 187 C312.2 133.4 269.8 125.4 269.8 104 Z" fill="url(#${id}-edge)"/>
+  <g id="${id}-corner" fill="url(#${id}-heel)">
+    ${HEEL}
   </g>
-  <path d="M72 184 C72 160 82 152 92 146 L104 146 C92 156 89 168 89 188 L89 330 C89 342 86 350 80 352 C74 348 72 340 72 330 Z" fill="url(#${id}-shine)" opacity=".8"/>
-  <path d="M97 192 L97 296" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M290 176 C292 214 292 290 288 344" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="3.4" stroke-linecap="round"/>
+  <use href="#${id}-corner" transform="matrix(-1 0 0 1 360 0)"/>
 
-  <path d="M76 88 C76 76 80 76 84 79 Q180 97 276 79 C280 76 284 76 284 88 C284 99 280 101 276 103 Q180 121 84 103 C80 101 76 99 76 88 Z" fill="url(#${id}-rim)" stroke="#5b7c6d" stroke-opacity=".5" stroke-width="1.1"/>
-  <path d="M84 84 Q180 102 276 84" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M108 407.5 Q180 418.5 252 407.5 Q180 413 108 407.5 Z" fill="#ffffff" opacity=".85"/>
+  <path d="M76 385 C100 400 140 403.5 196 402.5 C146 400 104 395 76 385 Z" fill="#ffffff" opacity=".9"/>
+  <path d="M232 399.5 C258 397 276 391 288 382 C274 388.5 256 394 232 399.5 Z" fill="#ffffff" opacity=".8"/>
+
+  <path d="M80 190 C80 174 85 163 94 155 Q104 152.5 113 152 C105 160 102 172 102 188 L102 268 Q91 269 80 271 Z" fill="url(#${id}-pane)"/>
+  <path d="M107 188 C107 172 110 160 117.5 152 Q124 151.7 131 152 C125 160 122.5 172 122.5 187 L122.5 266.5 Q115 267 107 267.7 Z" fill="url(#${id}-pane)" opacity=".62"/>
+  <path d="M262 138 C284 146 297 160 298.5 190 Q299 206 297.5 222 Q294 206 293 190 C291 168 281 152 262 138 Z" fill="#ffffff" opacity=".86"/>
+  <path d="M297 236 C298.5 280 298 316 294 344 C293 316 293.5 280 293.5 236 Z" fill="#ffffff" opacity=".42"/>
+  <path d="M90 121 C78 131 62 138 55 164 C61 147 76 137 90 121 Z" fill="#ffffff" opacity=".85"/>
+
+  <path d="M88 110 A95 13 0 0 0 272 110 L271 114.5 A96 13 0 0 1 89 114.5 Z" fill="#1b2723" opacity=".34"/>
+  <path d="M176 124.5 Q226 123.5 262 116.5 L262.5 118.6 Q226 126.5 176 127 Z" fill="#ffffff" opacity=".92"/>
+  <path d="${RIM}" fill="url(#${id}-rim)"/>
+  <path d="${RIM}" fill="url(#${id}-lip)"/>
+  <path d="M85 82 A97 12.5 0 0 0 275 82 L277 83 A98 13.5 0 0 1 83 83 Z" fill="#1b2723" opacity=".5"/>
+  <path d="M84 85.5 A98 13 0 0 0 276 85.5 L275 88 A98 13 0 0 1 85 88 Z" fill="#ffffff" opacity=".86"/>
+  <path d="M80 103.5 A99 14 0 0 0 280 103.5 L275 107 A97 13.5 0 0 1 85 107 Z" fill="#1b2723" opacity=".42"/>
+  <path d="M100 93.5 L116 96.2 L116.5 106.5 L101 104 Z M120 96.8 L126 97.5 L126.3 107.7 L120.4 107 Z" fill="#ffffff" opacity=".62"/>
+  <path d="M236 97.3 L258 94 L257 103.5 L235.5 106.6 Z" fill="#ffffff" opacity=".5"/>
   <g class="jar-seal">
-    <path d="M152 82.6 L158 84.6 L166 82.1 L174 85.1 L182 82.6 L190 85.1 L197 82.1 L203 84.6 L208 82.6 V161 Q208 166 203 166 H157 Q152 166 152 161 Z"/>
+    <path d="${SEAL}"/>
+    <path d="${SEAL}" fill="url(#${id}-paper)"/>
+    <path d="${SEAL}" fill="url(#${id}-bend)"/>
     <text x="180" y="150" text-anchor="middle"></text>
   </g>
 `
 
-const GRAIN = seededRandom(7)
-const GRAIN_MARKS = Array.from({ length: 34 }, () => {
-  const x = 94 + GRAIN() * 172
-  return {
-    cx: x.toFixed(1),
-    cy: (54 + GRAIN() * 20 + 5 * (1 - ((x - 180) / 92) ** 2)).toFixed(1),
-    rx: (0.8 + GRAIN() * 2.2).toFixed(1),
-    ry: (0.5 + GRAIN() * 0.8).toFixed(1),
-  }
-})
-
-function drawSlip(memory, slot) {
-  const left = -SLIP_WIDTH / 2
-  const top = -SLIP_HEIGHT / 2
-  const peek = slot.opensLeft ? -3.5 : 3.5
-  const face = { x: left, y: top, width: SLIP_WIDTH, height: SLIP_HEIGHT, rx: 2 }
+function drawSlip(memory, slot, id) {
+  const x = SLIP_WIDTH / 2
+  const y = SLIP_HEIGHT / 2
+  // Some slips lie flat, others spring open a little.
+  const gap = 1.6 + (slot.scale - 0.92) * 15
+  const peek = (slot.opensLeft ? -0.9 : 0.9) * gap
+  // A slip that leans to the right turns away from the light.
+  const depth = 60 + Math.max(-26, Math.min(26, slot.angle * 0.8))
+  const face = `M${-x} ${3 - y} Q${-x} ${-y} ${3 - x} ${-y} H${x - 3} Q${x} ${-y} ${x} ${3 - y} L${x - 0.6} ${y - 1} Q0 ${y + 0.6} ${0.6 - x} ${y - 1} Z`
   const slip = svg(
     'g',
     { class: 'slip', 'data-id': memory.id, 'data-tone': memory.tone, role: 'button', tabindex: -1 },
-    svg('rect', { ...face, x: left + 1.5, y: top + 3.5, class: 'slip-shadow' }),
+    svg('rect', {
+      fill: `url(#${id}-drop)`,
+      x: -x - 5,
+      y: -y - 2,
+      width: SLIP_WIDTH + 14,
+      height: SLIP_HEIGHT + 15,
+    }),
     svg('path', {
       class: 'slip-back',
-      d: `M${left} ${top + 1} L${left + peek} ${top + SLIP_HEIGHT + 4} H${-left + peek} L${-left} ${top + 1} Z`,
+      d: `M${-x} ${3 - y} L${-x + peek} ${y + gap} Q${peek} ${y + gap + 1.6} ${x + peek} ${y + gap} L${x} ${3 - y} Z`,
     }),
-    svg('rect', { ...face, class: 'slip-face' }),
     svg('path', {
-      class: 'slip-ink',
-      d: `M${left + 9} ${top + 14} H${-left - 10} M${left + 9} ${top + 21} H${-left - 24}`,
+      class: 'slip-page',
+      d: `M${-x} ${3 - y} L${-x + peek * 0.7} ${y - 1.2 + gap * 0.7} Q${peek * 0.7} ${y + 0.4 + gap * 0.7} ${x + peek * 0.7} ${y - 1.2 + gap * 0.7} L${x} ${3 - y} Z`,
     }),
-    svg('path', { class: 'slip-crease', d: `M${left + 1} ${top + 0.8} H${-left - 1}` }),
+    svg('path', { class: 'slip-face', d: face }),
+    svg('path', { fill: `url(#${id}-fold)`, d: face }),
   )
+  slip.style.setProperty('--depth', `${depth.toFixed(0)}%`)
   slip.style.transform = place(slot)
   return slip
 }
@@ -220,8 +359,6 @@ export function createJar({ onOpen, label }) {
   const element = svg('svg', { class: 'jar', viewBox: '0 0 360 440', role: 'group', 'data-lid': 'closed' })
   // A constant drawing. The slips, which carry user text, are added as nodes.
   element.innerHTML = drawing(id)
-  element.querySelector('.jar-grain').append(...GRAIN_MARKS.map((mark) => svg('ellipse', mark)))
-  element.style.setProperty('--fold', `url(#${id}-fold)`)
   const heap = element.querySelector('.jar-slips')
 
   let shown = []
@@ -242,7 +379,7 @@ export function createJar({ onOpen, label }) {
     shown = bySlot.map(([index, memory]) => ({ memory, slot: SLOTS[index] }))
     heap.replaceChildren(
       ...shown.map(({ memory, slot }) => {
-        const slip = drawSlip(memory, slot)
+        const slip = drawSlip(memory, slot, id)
         slip.setAttribute('aria-label', label(memory))
         return slip
       }),
