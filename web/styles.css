@@ -934,23 +934,23 @@ select.input {
 }
 
 .month-bar {
-  align-self: end;
-  display: grid;
-  align-items: start;
-  height: max(2px, calc(var(--share) * 100%));
-  border-radius: 4px 4px 0 0;
-  background: var(--accent);
-  color: #fff;
-  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  color: var(--ink);
   line-height: 1;
 }
 
-.month-bar[data-empty] {
-  background: var(--line);
+.month-bar i {
+  height: max(3px, calc(var(--share) * (100% - 18px)));
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
 }
 
-.month-bar span {
-  padding-top: 6px;
+.month-bar[data-empty] i {
+  height: 1px;
+  background: var(--edge);
 }
 
 .answers {

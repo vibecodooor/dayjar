@@ -113,6 +113,7 @@ export function createYearView({ openMemory }) {
           'div',
           { class: 'month-bar', 'data-empty': count === 0, 'aria-hidden': 'true' },
           count > 0 && h('span', {}, count),
+          h('i'),
         )
         bar.style.setProperty('--share', count / most)
         return h(
