@@ -478,7 +478,7 @@ main {
 }
 
 .slip-page {
-  fill: var(--slip);
+  fill: color-mix(in srgb, var(--slip) 76%, var(--slip-edge));
 }
 
 .slip-face {

@@ -114,18 +114,10 @@ const CORK_DARK = corkSpots(CORK, 200, 4)
 const CORK_FLECKS = corkSpots(CORK, 200, 1.5)
 const CORK_PITS = corkSpots(CORK, 60, 1.5)
 
-/** The dark bend of thick glass at the lower left corner, in thin layers so that its edge is soft. */
-const HEEL = Array.from({ length: 11 }, (_, layer) => {
-  const depth = 3 + layer * 1.6
-  const inner = `C152 418 134 ${416 - depth * 0.3} ${114 + depth * 0.4} ${414 - depth} C${76 + depth} ${407 - depth} ${46 + depth * 1.1} ${388 - depth} 46 ${336 - depth} Z`
-  const opacity = layer === 0 ? 0.7 : 0.26 - layer * 0.02
-  return `<path d="M46 ${336 - depth} L46 340 C46 390 74 408 112 414 Q146 419 180 419 ${inner}" opacity="${opacity.toFixed(2)}"/>`
-}).join('')
-
 // The light comes from the upper left, so edges darken and shadows fall to the lower right.
 const drawing = (id) => `
   <defs>
-    <clipPath id="${id}-inside"><path d="${INTERIOR} M92 -140 H268 V104 H92 Z"/></clipPath>
+    <clipPath id="${id}-inside"><path d="${INTERIOR} M50 -140 H310 V80 H268 V104 H92 V80 H50 Z"/></clipPath>
     <radialGradient id="${id}-shadow">
       <stop offset="0" stop-color="#3f3524" stop-opacity=".42"/>
       <stop offset=".45" stop-color="#4b3f2b" stop-opacity=".2"/>
@@ -171,12 +163,12 @@ const drawing = (id) => `
       <stop offset=".9" stop-color="#121a17" stop-opacity=".7"/>
       <stop offset="1" stop-color="#26352f" stop-opacity=".3"/>
     </linearGradient>
-    <linearGradient id="${id}-heel" gradientUnits="userSpaceOnUse" x1="46" y1="322" x2="170" y2="424">
-      <stop offset="0" stop-color="#141c19" stop-opacity="0"/>
-      <stop offset=".34" stop-color="#141c19" stop-opacity=".62"/>
-      <stop offset=".62" stop-color="#141c19" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#141c19" stop-opacity="0"/>
-    </linearGradient>
+    <radialGradient id="${id}-heel" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1.15" gradientTransform="translate(180 318) scale(134 101)">
+      <stop offset=".85" stop-color="#141c19" stop-opacity="0"/>
+      <stop offset=".91" stop-color="#141c19" stop-opacity=".2"/>
+      <stop offset=".955" stop-color="#141c19" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#141c19" stop-opacity=".86"/>
+    </radialGradient>
     <linearGradient id="${id}-pane" x1="0" y1="0" x2=".25" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity=".78"/>
       <stop offset=".5" stop-color="#ffffff" stop-opacity=".4"/>
@@ -258,8 +250,10 @@ const drawing = (id) => `
 
   <path d="${OUTLINE}" fill="url(#${id}-back)"/>
   <ellipse cx="180" cy="378" rx="116" ry="20" fill="url(#${id}-floor)"/>
-  <ellipse cx="180" cy="83" rx="102" ry="11" fill="#a9bcb3" fill-opacity=".34" stroke="#33453e" stroke-opacity=".5" stroke-width=".9"/>
-  <ellipse cx="180" cy="84" rx="91" ry="8.6" fill="#4d655c" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.2"/>
+  <path d="M78 83 A102 11 0 0 1 282 83 L278.5 83.6 A98.5 9.6 0 0 0 81.5 83.6 Z" fill="#1b2723" opacity=".46"/>
+  <path d="M84 85 A96 8.8 0 0 1 276 85 L271 86.4 A91 7 0 0 0 89 86.4 Z" fill="#ffffff" opacity=".8"/>
+  <path d="M89 88 A91 6.6 0 0 1 271 88 L266 91 A86 5.4 0 0 0 94 91 Z" fill="#33453e" opacity=".2"/>
+  <path d="M112 81 L132 79.2 L133 87 L114 89 Z M137 78.9 L143 78.6 L143.6 86.4 L138 86.8 Z M222 79 L238 80.4 L236 88 L221 86.6 Z" fill="#ffffff" opacity=".6"/>
 
   <g clip-path="url(#${id}-inside)"><g class="jar-slips"></g></g>
 
@@ -281,10 +275,7 @@ const drawing = (id) => `
 
   <path d="${OUTLINE}" fill="url(#${id}-body)"/>
   <path fill-rule="evenodd" d="${OUTLINE} M90.2 104 C90.2 125.4 47.8 133.4 47.4 187 L47.4 339 C48 387 77 404.5 113 410.5 Q180 420.5 247 410.5 C283 404.5 312 387 312.6 339 L312.6 187 C312.2 133.4 269.8 125.4 269.8 104 Z" fill="url(#${id}-edge)"/>
-  <g id="${id}-corner" fill="url(#${id}-heel)">
-    ${HEEL}
-  </g>
-  <use href="#${id}-corner" transform="matrix(-1 0 0 1 360 0)"/>
+  <path d="M46 318 V340 C46 390 74 408 112 414 Q180 424 248 414 C286 408 314 390 314 340 V318 Z" fill="url(#${id}-heel)"/>
 
   <path d="M108 407.5 Q180 418.5 252 407.5 Q180 413 108 407.5 Z" fill="#ffffff" opacity=".85"/>
   <path d="M76 385 C100 400 140 403.5 196 402.5 C146 400 104 395 76 385 Z" fill="#ffffff" opacity=".9"/>
