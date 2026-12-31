@@ -90,12 +90,12 @@ const TEXT = {
     addTo: (file) => `Add to ${file}`,
     eveningPrompt: 'Ask this in the evening, or schedule it',
     prompt:
-      'Look at what we worked on today. Save a summary of my day to Dayjar in two or three sentences, addressed to me, with one open question I can answer in a minute. Leave out private details about other people. Do not add a memory. I will answer in Dayjar myself.',
+      'Use only today’s messages in this chat. Save two sentences about my day and one question I can answer in a minute with dayjar_save_daily_summary. Leave out private details about others. I’ll write the memory myself.',
     iphoneTitle: 'Dayjar on your iPhone',
     localOnly:
       'This address only works on this computer. To reach Dayjar from your iPhone, start it with the command below, then open it on your iPhone at this computer’s network address. There is no login, so everyone on the same network can read and change your jar.',
-    iphoneApp: 'Open this page in Safari on your iPhone. Choose Share, then Add to Home Screen.',
-    iphoneScript: 'For the widget, install the free app Scriptable and paste this script into a new script named Dayjar.',
+    iphoneApp: 'In Safari, tap Share → Add to Home Screen. Turn on Open as Web App and tap Add.',
+    iphoneScript: 'Optional widget. Install Scriptable and paste the code into a new script named Dayjar.',
     copyScript: 'Copy widget script',
     iphoneWidget: 'Add a small or medium Scriptable widget to your Home Screen and choose Dayjar as its script.',
     scriptable: 'Scriptable in the App Store',
@@ -196,12 +196,12 @@ const TEXT = {
     addTo: (file) => `In ${file} einfügen`,
     eveningPrompt: 'Abends fragen oder als tägliche Aufgabe planen',
     prompt:
-      'Sieh dir an, woran wir heute gearbeitet haben. Speichere in Dayjar eine Zusammenfassung meines Tages in zwei oder drei Sätzen, in der Du-Form und auf Deutsch (lang: de), dazu eine offene Frage, die ich in einer Minute beantworten kann. Lass private Details über andere Menschen weg. Lege keine Erinnerung an. Ich antworte selbst in Dayjar.',
+      'Nutze nur die heutigen Nachrichten in diesem Chat. Speichere mit dayjar_save_daily_summary auf Deutsch (lang: de) zwei Sätze über meinen Tag und eine Frage, die ich in einer Minute beantworten kann. Lass Privates über andere weg. Die Erinnerung schreibe ich selbst.',
     iphoneTitle: 'Dayjar auf deinem iPhone',
     localOnly:
       'Diese Adresse funktioniert nur auf diesem Computer. Damit dein iPhone Dayjar erreicht, starte es mit dem Befehl unten und öffne es am iPhone über die Netzwerkadresse dieses Computers. Es gibt keine Anmeldung. Alle im selben Netzwerk können dein Glas lesen und ändern.',
-    iphoneApp: 'Öffne diese Seite am iPhone in Safari. Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.',
-    iphoneScript: 'Installiere für das Widget die kostenlose App Scriptable und füge dieses Skript als neues Skript namens Dayjar ein.',
+    iphoneApp: 'In Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen. „Als Web-App öffnen“ aktivieren und auf „Hinzufügen“ tippen.',
+    iphoneScript: 'Optionales Widget. Installiere Scriptable und füge den Code in ein neues Skript namens Dayjar ein.',
     copyScript: 'Widget-Skript kopieren',
     iphoneWidget: 'Lege ein kleines oder mittleres Scriptable-Widget auf den Home-Bildschirm und wähle Dayjar als Skript.',
     scriptable: 'Scriptable im App Store',
