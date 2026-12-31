@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { mkdtempSync } from 'node:fs'
+import { mkdtempDisposableSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -10,11 +10,10 @@ import { addDays, parseMemoryInput } from '../src/domain.mjs'
 import { createAppServer } from '../src/http-server.mjs'
 import { DayjarStore } from '../src/store.mjs'
 
-// Optional browser test. NODE_PATH can point to an existing playwright-core installation.
 const { chromium } = createRequire(import.meta.url)('playwright-core')
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
-const dataDir = mkdtempSync(path.join(tmpdir(), 'dayjar-reflections-'))
-const store = new DayjarStore({ dataDir })
+const temp = mkdtempDisposableSync(path.join(tmpdir(), 'dayjar-reflections-'))
+const store = new DayjarStore({ dataDir: temp.path })
 let day = '2026-12-31'
 const webDir = fileURLToPath(new URL('../web', import.meta.url))
 const server = createAppServer({ store, webDir, today: () => day })
@@ -41,11 +40,15 @@ try {
     await page.route(`**/api/${endpoint}?*`, (route) => gate.promise.then(() => route.continue()), { times: 1 })
     await page.locator('form').filter({ has: field }).locator('button.button').click()
     await pending
+    const previous = await field.elementHandle()
+    if (endpoint === 'memories') {
+      assert.ok(await page.locator('#tone-proud').isDisabled(), 'Lock the submitted tone until the save finishes')
+    }
     await field.fill(nextText)
     const saved = page.waitForResponse((res) => res.request().method() === 'POST' && res.url().includes(endpoint))
     gate.resolve()
     assert.ok((await saved).ok())
-    await page.waitForLoadState('networkidle')
+    await previous.waitForElementState('hidden')
     assert.ok(await field.isVisible(), 'A newer draft must stay visible')
     assert.equal(await field.inputValue(), nextText)
   }
@@ -61,6 +64,7 @@ try {
   await note.fill('The last sunset.')
   await editWhileSaving('memories', note, 'The last walk.')
   assert.equal(store.getTodaySnapshot(day).entries[0].note, 'The last sunset.')
+  assert.ok(await page.locator('#tone-proud').isEnabled())
   await note.fill('')
   day = '2027-01-01'
   await page.reload()
@@ -94,4 +98,5 @@ try {
   await browser.close()
   server.close()
   store.close()
+  temp.remove()
 }
