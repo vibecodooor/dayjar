@@ -56,7 +56,7 @@ Inspired by the serene, tactile editorial restraint of ambi.ai and Apple hardwar
 
 #### HTTP API (`src/http-server.mjs`)
 
-- `GET /api/health` -> `{ ok: true, version, dataDir }`
+- `GET /api/health` -> `{ ok: true, version, dataDir, mcp: { command, args } }`
 - `GET /api/today?date=YYYY-MM-DD&lang=en|de` -> TodayState + jarCount + year + weekRhythm + streakDays + sampleCount
 - `POST /api/daily-summary` -> Save/update AI daily summary + single reflection question for a date (idempotent)
 - `GET /api/memories?year=&month=&tone=&search=&includeSamples=` -> `{ memories, total, years, sampleCount }`

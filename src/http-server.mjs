@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import {
   VERSION,
@@ -36,7 +37,10 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
+  '.sh': 'text/x-shellscript; charset=utf-8',
 }
+
+const CLI_PATH = fileURLToPath(new URL('./cli.mjs', import.meta.url))
 
 class HttpError extends Error {
   constructor(status, message, headers = {}) {
@@ -100,7 +104,14 @@ function buildRoutes(store, today) {
 
   const exact = {
     '/api/health': {
-      GET: () => json({ ok: true, version: VERSION, dataDir: store.dataDir }),
+      GET: () =>
+        json({
+          ok: true,
+          version: VERSION,
+          dataDir: store.dataDir,
+          // How an AI app on this computer starts the MCP server for this jar.
+          mcp: { command: 'node', args: [CLI_PATH, 'mcp', '--data-dir', store.dataDir] },
+        }),
     },
     '/api/today': {
       GET: ({ query, lang }) =>
