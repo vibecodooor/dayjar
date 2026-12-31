@@ -52,7 +52,7 @@ async function showView() {
   const isSwitch = current !== name
   if (current && isSwitch) scrollPositions[current] = window.scrollY
   current = name
-  renderNav()
+  markCurrentTab()
   try {
     await loadView()
   } catch (error) {
@@ -77,12 +77,19 @@ function renderNav() {
     ...TABS.map((name) =>
       h(
         'a',
-        { href: `#/${name}`, 'aria-current': name === current ? 'page' : null },
+        { href: `#/${name}`, 'data-tab': name },
         icon(name),
         t().tabs[name],
       ),
     ),
   )
+}
+
+function markCurrentTab() {
+  for (const link of nav.children) {
+    if (link.dataset.tab === current) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  }
 }
 
 function renderTop() {
@@ -124,6 +131,7 @@ function setLanguage(lang) {
   state.lang = lang
   save()
   renderTop()
+  renderNav()
   topActions.querySelector(`[lang="${lang}"]`).focus()
   showView()
 }
@@ -133,6 +141,7 @@ document.addEventListener('visibilitychange', refreshQuietly)
 setInterval(refreshQuietly, REFRESH_MS)
 
 renderTop()
+renderNav()
 showView()
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js')

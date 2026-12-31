@@ -46,7 +46,7 @@ export function createArchiveView({ openMemory }) {
           oninput: (event) => {
             session.filters.search = event.target.value
             clearTimeout(typing)
-            typing = setTimeout(load, TYPING_PAUSE_MS)
+            typing = setTimeout(loadResults, TYPING_PAUSE_MS)
           },
         }),
         h(
@@ -100,11 +100,16 @@ export function createArchiveView({ openMemory }) {
   }
 
   async function load() {
+    const library = await loadResults()
+    if (library) renderControls(library)
+  }
+
+  /** Leaves the search field alone, because replacing it closes the iPhone keyboard. */
+  async function loadResults() {
     clearTimeout(typing)
     const request = (latest += 1)
     const library = await loadYear(session.filters)
-    if (request !== latest) return
-    renderControls(library)
+    if (request !== latest) return null
     renderInto(
       results,
       library.total > 0 &&
@@ -113,6 +118,7 @@ export function createArchiveView({ openMemory }) {
         ? h('ul', { class: 'slips' }, library.memories.map((memory) => foldedSlip(memory, openMemory)))
         : emptyState(library.year),
     )
+    return library
   }
 
   return { root, load }

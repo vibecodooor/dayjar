@@ -22,6 +22,7 @@ export function createTodayView({ openMemory, onChanged }) {
   let today
   let memories
   let shownKey
+  let latest = 0
 
   const jar = createJar({
     onOpen: (id) => openMemory(memories.find((memory) => memory.id === id)),
@@ -268,7 +269,8 @@ export function createTodayView({ openMemory, onChanged }) {
     session.composerOpen = false
     await onChanged()
     document.getElementById('kept')?.focus({ preventScroll: true })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
     jar.drop(memory.id)
   }
 
@@ -335,11 +337,13 @@ export function createTodayView({ openMemory, onChanged }) {
     h('div', { class: 'row' }, h('button', { type: 'button', id, class: 'link', onclick }, text))
 
   async function load() {
-    today = await api.today()
-    const list = await api.memories({ year: today.year })
-    const key = JSON.stringify([state.lang, today, list])
-    if (key === shownKey) return
+    const request = (latest += 1)
+    const nextToday = await api.today()
+    const list = await api.memories({ year: nextToday.year })
+    const key = JSON.stringify([state.lang, nextToday, list])
+    if (request !== latest || key === shownKey) return
     shownKey = key
+    today = nextToday
     memories = list.memories
     jar.setMemories(memories, t().jarOf(memories.length, today.year))
     renderStage(list.years.length > 0)

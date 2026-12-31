@@ -185,6 +185,7 @@ export function createYearView({ openMemory }) {
     )
 
   function renderReview() {
+    const picker = yearSelect(library.options, library.year, load)
     renderInto(
       root,
       h(
@@ -198,7 +199,8 @@ export function createYearView({ openMemory }) {
             { class: 'year-stage' },
             ghostYear(),
             jarBox,
-            h('h1', { class: 'display number', tabindex: -1 }, library.year),
+            h('h1', { class: picker ? 'sr-only' : 'display number', tabindex: -1 }, library.year),
+            picker,
             range(),
             h(
               'button',
@@ -211,7 +213,6 @@ export function createYearView({ openMemory }) {
               exportLink('md', t().booklet),
               exportLink('json', t().json),
             ),
-            yearSelect(library.options, library.year, load),
           ),
         ),
         h(

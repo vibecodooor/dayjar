@@ -30,7 +30,9 @@ export function createSheet({ onClose } = {}) {
   })
   dialog.addEventListener('close', () => {
     onClose?.()
-    if (document.activeElement === document.body) document.querySelector('main').focus()
+    if (document.activeElement === document.body) {
+      document.querySelector('main').focus({ preventScroll: true })
+    }
   })
 
   /** `title` names the dialog, `head` is what its top line shows. */

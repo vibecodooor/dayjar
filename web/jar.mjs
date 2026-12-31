@@ -327,14 +327,16 @@ export function createJar({ onOpen, label }) {
     if (!lidWasOpen) setLid('closed')
   }
 
-  /** Lifts the slip of a drawn memory out through the neck. */
+  /** Lifts a drawn memory out through the neck. One without a slip of its own borrows the top one. */
   async function lift(memoryId) {
     if (calm()) return
-    const slip = slipOf(memoryId)
     const lidWasOpen = element.dataset.lid === 'open'
     setLid('open')
+    const own = shown.findIndex(({ memory }) => memory.id === memoryId)
+    const index = own === -1 ? shown.length - 1 : own
+    const slip = heap.children[index]
     if (slip) {
-      const { slot } = shown.find(({ memory }) => memory.id === memoryId)
+      const { slot } = shown[index]
       heap.append(slip)
       await slip.animate(
         [
@@ -345,7 +347,6 @@ export function createJar({ onOpen, label }) {
         ],
         { duration: 850 },
       ).finished
-      const index = shown.findIndex(({ memory }) => memory.id === memoryId)
       if (slip.isConnected) heap.insertBefore(slip, heap.children[index] ?? null)
     }
     if (!lidWasOpen) setLid('closed')
