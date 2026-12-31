@@ -2,7 +2,7 @@
 
 # Take your jar with you
 
-The iPhone journal is a web app. Your Mac keeps the database, and your phone opens the same jar.
+The iPhone journal is a web app. Your Mac keeps the database, and your phone opens the same jar. You only need Xcode if you choose to build the native widgets.
 
 <p align="center">
   <img src="images/iphone-today.png" width="31%" alt="Writing a reflection in Today">
@@ -42,7 +42,7 @@ Launch Dayjar from its icon. Choose **EN** or **DE**, write a line, then tap **F
 
 The Home Screen icon opens the full journal. A widget also shows a glimpse of the day. A question or a note title can be visible to anyone looking at the screen.
 
-
+- **Native iPhone or Mac widget** · Follow the [WidgetKit build and setup guide](../widgets/apple/README.md). Use your private HTTPS address on iPhone.
 - **iPhone without Xcode** · Use the [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) version below.
 - **Mac menu bar** · Use the [SwiftBar plug-in](#mac-menu-bar).
 
@@ -68,4 +68,4 @@ An open circle means you can still write today. A filled one means you’ve kept
 
 - **Safari cannot connect** · Check that the Mac is awake, `npm start` is running and both devices are connected. Open the full HTTPS address in Safari before trying the widget.
 - **The app opens but entries are missing** · The interface can load from cache. Reading and saving require a connection to the Mac. Check that you started Dayjar with your usual data directory.
-- **The widget shows an older question** · Open Dayjar to see the latest entry. If you changed the server address or language, copy the Scriptable script again.
+- **The widget shows an older question** · Open Dayjar to see the latest entry. If you changed the server address or language, update the native widget settings or copy the Scriptable script again.

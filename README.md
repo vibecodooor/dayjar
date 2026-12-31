@@ -55,13 +55,16 @@ Keep the Mac awake and Dayjar running to read and save entries. The web app can 
 
 ## Widgets
 
+The native widgets show your jar on the **Mac desktop** or **iPhone Home Screen**. Before you write, you see today’s question. After you save a note, the next refresh brings up its title. The dots show which days you wrote this week.
+
 <p align="center">
-  <img src="docs/images/scriptable-preview.png" width="234" alt="Dayjar’s Scriptable preview with today's question and seven days of activity">
+  <img src="widgets/apple/images/medium-question.png" width="60%" alt="Medium Dayjar widget asking who made you laugh today, with a jar and seven weekdays">
+  <img src="widgets/apple/images/small-kept.png" width="28%" alt="Small Dayjar widget showing a saved memory and the new total">
 </p>
 
-**iPhone** · Open **Connect → iPhone** to copy the [Scriptable widget](docs/iphone.md#scriptable-on-iphone). The preview above shows how a question appears before you write. Tap the widget to open Dayjar.
+These previews come from the SwiftUI views with fictional data. [Build and install the WidgetKit companion with Xcode](widgets/apple/README.md) or [see both sizes before and after writing](docs/media/README.md#widgets).
 
-**Mac** · [Add Dayjar to your menu bar](docs/iphone.md#mac-menu-bar) with SwiftBar or xbar. The circle fills in once you’ve saved a memory.
+**Without Xcode** · Use the [Scriptable widget on iPhone](docs/iphone.md#scriptable-on-iphone) or [SwiftBar on Mac](docs/iphone.md#mac-menu-bar). These are separate from the Safari web app.
 
 ## One question from your chat
 
@@ -123,7 +126,7 @@ Changing the URL alone does not provide network access. If you move the data fol
 
 ## Development
 
-The [web app](web/) and [MCP server](src/mcp-server.mjs) share a [SQLite store](src/store.mjs). Both run on Node.js with no runtime packages.
+The [web app](web/) and [MCP server](src/mcp-server.mjs) share a [SQLite store](src/store.mjs). Both run on Node.js with no runtime packages. The [Apple widgets](widgets/apple/) are a separate optional build.
 
 ```sh
 npm test

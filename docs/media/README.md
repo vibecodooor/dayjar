@@ -23,4 +23,27 @@ These captures use fictional entries in the running Dayjar web app. The mobile s
 
 ## Widgets
 
-[Scriptable preview](../images/scriptable-preview.png) as shown in the iPhone setup sheet in Dayjar.
+These are [native widget views](../../widgets/apple/README.md) rendered with SwiftUI and fictional entries. Both sizes work on Mac and iPhone.
+
+### Before writing
+
+<p>
+  <img src="../../widgets/apple/images/medium-question.png" width="60%" alt="Medium widget, question">
+  <img src="../../widgets/apple/images/small-question.png" width="28%" alt="Small widget, question">
+</p>
+
+### After saving
+
+<p>
+  <img src="../../widgets/apple/images/medium-kept.png" width="60%" alt="Medium widget, kept">
+  <img src="../../widgets/apple/images/small-kept.png" width="28%" alt="Small widget, kept">
+</p>
+
+### When the Mac is unreachable
+
+<p>
+  <img src="../../widgets/apple/images/medium-unreachable.png" width="60%" alt="Medium widget, unreachable">
+  <img src="../../widgets/apple/images/small-unreachable.png" width="28%" alt="Small widget, unreachable">
+</p>
+
+[Scriptable preview](../images/scriptable-preview.png) from the iPhone setup sheet in Dayjar.
