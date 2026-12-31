@@ -1,7 +1,7 @@
 const KEY = 'dayjar'
 
-const emptyDraft = () => ({ note: '', tone: 'calm' })
-const emptySummary = () => ({ summary: '', question: '' })
+const emptyDraft = () => ({ note: '', tone: 'calm', date: null, promptQuestion: null, aiSummary: null })
+const emptySummary = () => ({ summary: '', question: '', date: null })
 
 function readSaved() {
   try {

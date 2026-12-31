@@ -240,6 +240,7 @@ export function createYearView({ openMemory }) {
     jar.setMemories(memories, t().jarOf(memories.length, year))
     jar.setSeal(total > 0 ? year : null)
     jar.setLid(unsealed && total > 0 ? 'open' : 'closed')
+    jar.setInteractive(unsealed && total > 0)
     if (total === 0) renderEmpty()
     else if (unsealed) renderReview()
     else renderSealed()

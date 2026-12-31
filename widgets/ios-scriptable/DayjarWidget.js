@@ -18,7 +18,7 @@ const TEXT = {
     offline: 'Dayjar is not reachable.',
   },
   de: {
-    status: { awaiting_summary: 'Offen', prompt_waiting: 'Offen', kept: 'Bewahrt' },
+    status: { awaiting_summary: 'Offen', prompt_waiting: 'Frage bereit', kept: 'Bewahrt' },
     streak: (n) => (n === 1 ? '1 Tag in Folge' : `${n} Tage in Folge`),
     offline: 'Dayjar ist nicht erreichbar.',
   },

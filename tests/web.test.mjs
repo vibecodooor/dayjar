@@ -97,8 +97,18 @@ describe('the web app', () => {
   })
 })
 
-test('the MCP command from /api/health opens the same jar', async (t) => {
-  const { mcp } = JSON.parse((await load('/api/health')).body)
+test('/api/health stays minimal and /api/setup returns the local MCP command', async (t) => {
+  const health = JSON.parse((await load('/api/health')).body)
+  assert.equal(health.ok, true)
+  assert.equal('dataDir' in health, false)
+  assert.equal('mcp' in health, false)
+
+  const { mcp } = JSON.parse((await load('/api/setup')).body)
+  const forwarded = await fetch(`${baseUrl}/api/setup`, {
+    headers: { 'x-forwarded-for': '100.64.0.10' },
+  })
+  assert.equal((await forwarded.json()).mcp, null)
+
   store.addMemory({
     date: '2026-12-31',
     title: 'Snow',

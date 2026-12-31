@@ -38,7 +38,16 @@ const CLIENTS = [
   { name: 'Cursor', target: '~/.cursor/mcp.json', config: jsonConfig },
 ]
 
-const isLocalOnly = () => ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+const DEFAULT_MCP = { command: 'node', args: ['/path/to/dayjar/src/cli.mjs', 'mcp'] }
+
+function isLoopbackUrl(url) {
+  try {
+    const { hostname } = new URL(url)
+    return ['localhost', '127.0.0.1', '::1', '[::1]'].includes(hostname)
+  } catch {
+    return true
+  }
+}
 
 /** `navigator.clipboard` is missing on plain http addresses other than localhost. */
 async function copyText(text) {
@@ -120,7 +129,8 @@ export function createConnectSheet() {
   let client = 0
 
   async function aiPanel() {
-    const { mcp } = await api.health()
+    const { mcp } = await api.setup()
+    const mcpConfig = mcp ?? DEFAULT_MCP
     const setup = h('div', { class: 'stack' })
     const renderSetup = () => {
       const { config, target } = CLIENTS[client]
@@ -135,7 +145,7 @@ export function createConnectSheet() {
             setup.querySelector('[aria-selected="true"]').focus()
           },
         ),
-        codeBlock(config(mcp), target ? t().addTo(target) : t().runInTerminal),
+        codeBlock(config(mcpConfig), target ? t().addTo(target) : t().runInTerminal),
       )
     }
     renderSetup()
@@ -164,21 +174,24 @@ export function createConnectSheet() {
       ),
     )
 
-  /** The script with the address and language of this page filled in. */
-  async function loadWidgetScript() {
+  /** The script with the reachable address and language filled in. */
+  async function loadWidgetScript(targetUrl) {
     const source = await (await fetch('/widgets/ios-scriptable/DayjarWidget.js')).text()
     return source
-      .replace(/^const DAYJAR_URL = .*$/m, () => `const DAYJAR_URL = '${location.origin}'`)
+      .replace(/^const DAYJAR_URL = .*$/m, () => `const DAYJAR_URL = '${targetUrl}'`)
       .replace(/^const LANG = .*$/m, `const LANG = '${state.lang}'`)
   }
 
   async function iphonePanel() {
     // Loaded before the press, because Safari only allows copying directly after one.
-    const [widget, script] = await Promise.all([api.widget(), loadWidgetScript()])
+    const widget = await api.widget()
+    const targetUrl = (widget.url || location.origin).replace(/\/+$/, '')
+    const loopback = isLoopbackUrl(targetUrl)
+    const script = loopback ? '' : await loadWidgetScript(targetUrl)
     return [
       h('h2', { class: 'title' }, t().iphoneTitle),
-      isLocalOnly() && h('p', { class: 'notice' }, t().localOnly),
-      isLocalOnly() && codeBlock('HOST=0.0.0.0 npm start', t().runInTerminal),
+      loopback && h('p', { class: 'notice' }, t().localOnly),
+      loopback && codeBlock('HOST=0.0.0.0 npm start', t().runInTerminal),
       h(
         'ol',
         { class: 'steps' },
@@ -188,7 +201,11 @@ export function createConnectSheet() {
           h(
             'div',
             { class: 'row' },
-            copyButton(t().copyScript, script, { class: 'button', 'data-kind': 'quiet' }),
+            copyButton(t().copyScript, script, {
+              class: 'button',
+              'data-kind': 'quiet',
+              disabled: loopback,
+            }),
             external(SCRIPTABLE_URL, t().scriptable),
           ),
         ),
@@ -197,10 +214,10 @@ export function createConnectSheet() {
     ]
   }
 
-  function menuBarCommand() {
-    const script = `${location.origin}/widgets/macos-menubar/dayjar.5m.sh`
+  function menuBarCommand(targetUrl) {
+    const script = `${targetUrl}/widgets/macos-menubar/dayjar.5m.sh`
     const settings = [
-      location.origin !== DEFAULT_ORIGIN && `s|${DEFAULT_ORIGIN}|${location.origin}|`,
+      targetUrl !== DEFAULT_ORIGIN && `s|${DEFAULT_ORIGIN}|${targetUrl}|`,
       state.lang === 'de' && 's|DAYJAR_LANG:-en|DAYJAR_LANG:-de|',
     ].filter(Boolean)
     const fill = settings.length > 0 ? ` | sed '${settings.join(';')}'` : ''
@@ -212,7 +229,8 @@ export function createConnectSheet() {
   }
 
   async function macPanel() {
-    const { kind, jarCount } = await api.widget()
+    const { kind, jarCount, url } = await api.widget()
+    const targetUrl = (url || location.origin).replace(/\/+$/, '')
     return [
       h('h2', { class: 'title' }, t().macTitle),
       h(
@@ -224,7 +242,7 @@ export function createConnectSheet() {
         'ol',
         { class: 'steps' },
         step(h('p', {}, t().macInstall), external(SWIFTBAR_URL, t().swiftbar)),
-        step(h('p', {}, t().macRun), codeBlock(menuBarCommand(), 'Terminal')),
+        step(h('p', {}, t().macRun), codeBlock(menuBarCommand(targetUrl), 'Terminal')),
       ),
     ]
   }

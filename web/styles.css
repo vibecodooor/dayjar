@@ -424,12 +424,12 @@ main {
 .ghost-year {
   position: absolute;
   z-index: -1;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -54%);
-  font: 400 min(176px, 45vw) / 1 var(--serif);
+  inset: 50% auto auto 76px;
+  transform: translate(-50%, -52%);
+  font: 400 112px / 1 var(--serif);
   letter-spacing: -0.05em;
   color: #577b6d;
-  opacity: 0.085;
+  opacity: 0.065;
   pointer-events: none;
   user-select: none;
 }
@@ -863,14 +863,15 @@ select.input {
   display: grid;
   justify-items: center;
   gap: 16px;
-  padding-top: 24px;
+  padding-top: 56px;
   text-align: center;
 }
 
 .sealed .ghost-year {
-  inset: 24px auto auto 50%;
+  inset: 56px auto auto 50%;
   transform: translate(-50%, 12%);
   font-size: clamp(150px, 45vw, 380px);
+  opacity: 0.085;
 }
 
 .sealed .jar-box {
@@ -1372,6 +1373,7 @@ dialog.sheet.connect-sheet {
     inset: 28px auto auto 50%;
     transform: translate(-50%, 22%);
     font-size: clamp(190px, 25vw, 300px);
+    opacity: 0.085;
   }
 
   .card {
@@ -1396,6 +1398,7 @@ dialog.sheet.connect-sheet {
     inset: 40px auto auto 50%;
     transform: translate(-50%, 22%);
     font-size: clamp(190px, 24vw, 280px);
+    opacity: 0.085;
   }
 }
 

@@ -244,10 +244,36 @@ describe('year review', () => {
     memory({ id: 'e', date: '2026-03-02', title: 'Early', note: 'Short', createdAt: '2026-03-02T08:00:00.000Z' }),
   ]
   const checkIns = [
-    { date: '2026-02-01', aiSummary: 'You called home.', promptQuestion: 'Who did you miss?' },
-    { date: '2026-03-02', aiSummary: 'You walked.', promptQuestion: 'Where to?' },
+    { date: '2026-02-01', aiSummary: 'You called home.', promptQuestion: 'Who did you miss?', isSample: false },
+    { date: '2026-03-02', aiSummary: 'You walked.', promptQuestion: 'Where to?', isSample: false },
   ]
   const review = buildYearReview(2026, memories, checkIns)
+
+  test('does not attach a sample or mismatched check-in summary to a real memory', () => {
+    const real = memory({
+      id: 'r1',
+      date: '2026-05-01',
+      source: 'reflection',
+      promptQuestion: 'What stayed?',
+      aiSummary: null,
+      note: 'Quiet walk.',
+      isSample: false,
+    })
+    const sampleCheckIn = {
+      date: '2026-05-01',
+      aiSummary: 'Fictional sample summary.',
+      promptQuestion: 'What stayed?',
+      isSample: true,
+    }
+    const replacedCheckIn = {
+      date: '2026-05-01',
+      aiSummary: 'Different real summary.',
+      promptQuestion: 'A different question?',
+      isSample: false,
+    }
+    assert.equal(buildYearReview(2026, [real], [sampleCheckIn]).promptMoments[0].aiSummary, null)
+    assert.equal(buildYearReview(2026, [real], [replacedCheckIn]).promptMoments[0].aiSummary, null)
+  })
 
   test('summarizes only the requested year', () => {
     assert.equal(review.totalMemories, 4)

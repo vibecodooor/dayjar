@@ -174,6 +174,14 @@ export function createMemorySheet({ onChanged }) {
     form.querySelector('textarea').focus()
   }
 
+  async function refreshSafely() {
+    try {
+      await onChanged()
+    } catch {
+      showToast(t().offline, t().retry, refreshSafely)
+    }
+  }
+
   async function saveEdit() {
     const patch = changedParts()
     if (patch.tags !== undefined) patch.tags = parseTags(patch.tags)
@@ -181,28 +189,31 @@ export function createMemorySheet({ onChanged }) {
       memory = (await api.editMemory(memory.id, patch)).memory
     }
     showMemory()
-    await onChanged()
+    await refreshSafely()
   }
 
   async function remove() {
+    let removed
     try {
-      const removed = await api.removeMemory(memory.id)
-      dialog.close()
-      showToast(t().removed, t().undo, () => restore(removed))
-      await onChanged()
+      removed = await api.removeMemory(memory.id)
     } catch (error) {
       dialog.close()
       showToast(errorText(error), t().close, () => {})
+      return
     }
+    dialog.close()
+    showToast(t().removed, t().undo, () => restore(removed))
+    await refreshSafely()
   }
 
   async function restore(removed) {
     try {
       await api.restoreMemory(removed)
-      await onChanged()
     } catch {
       showToast(t().undoFailed, t().retry, () => restore(removed))
+      return
     }
+    await refreshSafely()
   }
 
   async function drawAnother() {

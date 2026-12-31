@@ -399,14 +399,20 @@ export function buildYearReview(year, memories, checkIns) {
     toneCounts[entry.tone] += 1
     if (entry.source !== 'reflection' && !entry.promptQuestion) continue
     const checkIn = checkInByDate.get(entry.date)
-    const question = entry.promptQuestion ?? checkIn?.promptQuestion
+    const matchingCheckIn =
+      checkIn &&
+      (entry.isSample || !checkIn.isSample) &&
+      (!entry.promptQuestion || checkIn.promptQuestion === entry.promptQuestion)
+        ? checkIn
+        : null
+    const question = entry.promptQuestion ?? matchingCheckIn?.promptQuestion
     if (!question) continue
     promptMoments.push({
       memoryId: entry.id,
       date: entry.date,
       question,
       answer: entry.note,
-      aiSummary: entry.aiSummary ?? checkIn?.aiSummary ?? null,
+      aiSummary: entry.aiSummary ?? matchingCheckIn?.aiSummary ?? null,
     })
   }
 

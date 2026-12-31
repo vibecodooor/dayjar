@@ -55,13 +55,15 @@ describe('memories', () => {
     assert.equal(store.deleteMemory('missing'), null)
   })
 
-  test('a deleted memory comes back unchanged, however often it is restored', () => {
+  test('a deleted memory comes back unchanged, however often it is restored, without overwriting newer edits', () => {
     const memory = add({ note: 'Tea.', promptQuestion: 'What helped?', aiSummary: 'A day.' })
     const deleted = store.deleteMemory(memory.id)
     assert.equal(store.getMemoryById(memory.id), null)
     store.restoreMemory(parseMemoryRecord(deleted))
-    store.restoreMemory(parseMemoryRecord(deleted))
-    assert.deepEqual(store.listMemories().memories, [memory])
+    store.updateMemory(memory.id, parseMemoryPatch({ note: 'Oolong tea.' }))
+    const restored = store.restoreMemory(parseMemoryRecord(deleted))
+    assert.equal(restored.note, 'Oolong tea.')
+    assert.equal(store.getMemoryById(memory.id).note, 'Oolong tea.')
   })
 
   test('filter by year, month, tone and limit', () => {

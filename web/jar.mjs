@@ -246,9 +246,25 @@ export function createJar({ onOpen, label }) {
       }),
     )
     element.setAttribute('aria-label', title)
+    syncInteractive(focusedId)
+  }
+
+  let interactive = true
+
+  function syncInteractive(focusedId = null) {
+    for (const child of heap.children) child.removeAttribute('tabindex')
+    if (!interactive) {
+      markHover(null)
+      return
+    }
     const entry = (focusedId && slipOf(focusedId)) || heap.lastElementChild
     entry?.setAttribute('tabindex', 0)
     if (focusedId) entry?.focus()
+  }
+
+  function setInteractive(enabled) {
+    interactive = Boolean(enabled)
+    syncInteractive()
   }
 
   /** The slip under the pointer, or the nearest one, because slips are small on a phone. */
@@ -273,14 +289,16 @@ export function createJar({ onOpen, label }) {
   }
 
   element.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'mouse') markHover(slipAt(event))
+    if (interactive && event.pointerType === 'mouse') markHover(slipAt(event))
   })
   element.addEventListener('pointerleave', () => markHover(null))
   element.addEventListener('click', (event) => {
+    if (!interactive) return
     const slip = slipAt(event)
     if (slip) onOpen(slip.dataset.id)
   })
   element.addEventListener('keydown', (event) => {
+    if (!interactive) return
     const slip = event.target.closest('.slip')
     if (!slip) return
     if (event.key === 'Enter' || event.key === ' ') {
@@ -357,5 +375,5 @@ export function createJar({ onOpen, label }) {
     element.querySelector('.jar-seal text').textContent = year ?? ''
   }
 
-  return { element, setMemories, drop, lift, setLid, setSeal }
+  return { element, setMemories, drop, lift, setLid, setSeal, setInteractive }
 }

@@ -62,6 +62,8 @@ const REPLACE_MEMORY = `
     is_sample = excluded.is_sample, created_at = excluded.created_at, updated_at = excluded.updated_at
 `
 
+const RESTORE_MEMORY = `${INSERT_MEMORY} ON CONFLICT (id) DO NOTHING`
+
 const INSERT_CHECK_IN = `
   INSERT INTO daily_checkins
     (date, ai_summary, prompt_question, source_topics, language, is_sample, updated_at)
@@ -215,9 +217,9 @@ export class DayjarStore {
     return row ? localizeMemory(toMemory(row), lang) : null
   }
 
-  restoreMemory(memory) {
-    this.#run(REPLACE_MEMORY, memoryParams(memory))
-    return memory
+  restoreMemory(memory, lang = 'en') {
+    this.#run(RESTORE_MEMORY, memoryParams(memory))
+    return this.getMemoryById(memory.id, lang)
   }
 
   getMemoryById(id, lang = 'en') {

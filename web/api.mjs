@@ -38,6 +38,7 @@ const memoryPath = (id) => `/api/memories/${encodeURIComponent(id)}`
 
 export const api = {
   health: () => request('GET', '/api/health'),
+  setup: () => request('GET', '/api/setup'),
   today: () => request('GET', '/api/today'),
   widget: () => request('GET', '/api/widget'),
   review: (year) => request('GET', '/api/review', { query: { year } }),

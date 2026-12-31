@@ -138,6 +138,23 @@ describe('handler', () => {
     const german = call('dayjar_year_review', { year: 2025, lang: 'de', includeMarkdown: true }).data
     assert.match(german.markdown, /1 Erinnerung an 1 Tag/)
   })
+
+  test('excludes samples from review and localizes samples in list and draw', () => {
+    store.seedIfFresh(today)
+    call('dayjar_add_memory', { note: 'Real entry.', date: today })
+    const all = call('dayjar_year_review', { year: 2026, includeSamples: true }).data.review
+    const realOnly = call('dayjar_year_review', {
+      year: 2026,
+      includeSamples: false,
+      includeMarkdown: true,
+    }).data
+    assert.ok(all.totalMemories > 1)
+    assert.equal(realOnly.review.totalMemories, 1)
+    assert.match(realOnly.markdown, /Real entry/)
+    assert.doesNotMatch(realOnly.markdown, /Example/)
+    const deList = call('dayjar_list_memories', { lang: 'de', year: 2026 }).data.memories
+    assert.ok(deList.some((entry) => entry.isSample && /Suppe|Heimweg|Handy/.test(entry.title)))
+  })
 })
 
 /** Speaks newline-delimited JSON-RPC to a real child process. */

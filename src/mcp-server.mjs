@@ -154,16 +154,26 @@ function buildTools(store, today) {
           type: 'boolean',
           description: 'Include the fictional starter memories. Defaults to true.',
         },
+        lang: langSchema,
       }),
       annotations: { readOnlyHint: true },
-      run: (args) => store.listMemories(parseMemoryQuery(args, { limit: LIST_LIMIT })),
+      run: (args) =>
+        store.listMemories({
+          ...parseMemoryQuery(args, { limit: LIST_LIMIT }),
+          lang: normalizeLanguage(args.lang),
+        }),
     },
     {
       name: 'dayjar_draw_memory',
       description: 'Draw one random memory. memory is null when there is none.',
-      inputSchema: objectSchema({ year: yearSchema }),
+      inputSchema: objectSchema({ year: yearSchema, lang: langSchema }),
       annotations: { readOnlyHint: true },
-      run: ({ year }) => ({ memory: store.drawRandomMemory({ year: parseYear(year, null) }) }),
+      run: ({ year, lang }) => ({
+        memory: store.drawRandomMemory({
+          year: parseYear(year, null),
+          lang: normalizeLanguage(lang),
+        }),
+      }),
     },
     {
       name: 'dayjar_year_review',
@@ -172,6 +182,10 @@ function buildTools(store, today) {
       inputSchema: objectSchema({
         year: { ...yearSchema, description: 'Defaults to the current year.' },
         lang: langSchema,
+        includeSamples: {
+          type: 'boolean',
+          description: 'Include the fictional starter memories. Defaults to true.',
+        },
         includeMarkdown: {
           type: 'boolean',
           description: 'Also return the whole year as a Markdown booklet. Defaults to false.',
@@ -181,9 +195,10 @@ function buildTools(store, today) {
       run: (args) => {
         const year = parseYear(args.year, yearOf(today()))
         const lang = normalizeLanguage(args.lang)
-        const review = store.getYearReview(year, { lang })
+        const includeSamples = parseBoolean(args.includeSamples, 'includeSamples', true)
+        const review = store.getYearReview(year, { lang, includeSamples })
         return parseBoolean(args.includeMarkdown, 'includeMarkdown', false)
-          ? { review, markdown: store.getYearMarkdown(year, { lang }) }
+          ? { review, markdown: store.getYearMarkdown(year, { lang, includeSamples }) }
           : { review }
       },
     },

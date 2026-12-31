@@ -104,13 +104,14 @@ function buildRoutes(store, today) {
 
   const exact = {
     '/api/health': {
-      GET: () =>
+      GET: () => json({ ok: true, version: VERSION }),
+    },
+    '/api/setup': {
+      GET: ({ isLoopback }) =>
         json({
-          ok: true,
-          version: VERSION,
-          dataDir: store.dataDir,
-          // How an AI app on this computer starts the MCP server for this jar.
-          mcp: { command: 'node', args: [CLI_PATH, 'mcp', '--data-dir', store.dataDir] },
+          mcp: isLoopback
+            ? { command: 'node', args: [CLI_PATH, 'mcp', '--data-dir', store.dataDir] }
+            : null,
         }),
     },
     '/api/today': {
@@ -144,9 +145,9 @@ function buildRoutes(store, today) {
         }),
     },
     '/api/memories/restore': {
-      POST: async ({ readBody }) => {
+      POST: async ({ readBody, lang }) => {
         const body = await readBody()
-        return json({ memory: store.restoreMemory(parseMemoryRecord(body?.memory)) })
+        return json({ memory: store.restoreMemory(parseMemoryRecord(body?.memory), lang) })
       },
     },
     '/api/samples/clear': {
@@ -266,6 +267,12 @@ function resolveOrigin(request, publicUrl) {
   return `${scheme}://${host}`
 }
 
+function isLoopbackRequest(request) {
+  if (request.headers['x-forwarded-for']) return false
+  const address = request.socket?.remoteAddress ?? ''
+  return address === '127.0.0.1' || address === '::1' || address === '::ffff:127.0.0.1'
+}
+
 /** The jar has no login, so another website open in the browser must not write to it. */
 function rejectForeignWrites(request, method, origin) {
   const caller = request.headers.origin
@@ -314,6 +321,7 @@ export function createAppServer({
       lang: normalizeLanguage(query.lang),
       id,
       origin,
+      isLoopback: isLoopbackRequest(request),
       readBody: () => readJsonBody(request),
     })
   }

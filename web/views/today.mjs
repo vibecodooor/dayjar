@@ -55,21 +55,32 @@ export function createTodayView({ openMemory, onChanged }) {
     }
   }
 
-  async function clearSamples() {
+  async function refreshSafely() {
     try {
-      const cleared = await api.clearSamples()
       await onChanged()
-      showToast(t().samplesCleared, t().undo, async () => {
-        try {
-          await api.restoreSamples(cleared)
-          await onChanged()
-        } catch {
-          showToast(t().undoFailed, t().close, () => {})
-        }
-      })
+    } catch {
+      showToast(t().offline, t().retry, refreshSafely)
+    }
+  }
+
+  async function clearSamples() {
+    let cleared
+    try {
+      cleared = await api.clearSamples()
     } catch {
       showToast(t().offline, t().retry, clearSamples)
+      return
     }
+    showToast(t().samplesCleared, t().undo, async () => {
+      try {
+        await api.restoreSamples(cleared)
+      } catch {
+        showToast(t().undoFailed, t().close, () => {})
+        return
+      }
+      await refreshSafely()
+    })
+    await refreshSafely()
   }
 
   function renderStage(jarHasMemories) {
@@ -140,6 +151,7 @@ export function createTodayView({ openMemory, onChanged }) {
     const error = h('p', { class: 'error', role: 'alert', hidden: true })
     const button = h('button', { class: 'button', 'data-kind': 'quiet' }, t().save)
     const keep = (key) => (event) => {
+      if (state.summary.date === null) state.summary.date = today.date
       state.summary[key] = event.target.value
       save()
     }
@@ -153,10 +165,15 @@ export function createTodayView({ openMemory, onChanged }) {
             button,
             error,
             async () => {
-              await api.saveSummary({ ...state.summary, date: today.date, lang: state.lang })
+              await api.saveSummary({
+                summary: state.summary.summary,
+                question: state.summary.question,
+                date: state.summary.date ?? today.date,
+                lang: state.lang,
+              })
               clearSummary()
               session.summaryOpen = false
-              await onChanged()
+              await refreshSafely()
               document.getElementById('note')?.focus()
             },
             errorText,
@@ -226,11 +243,22 @@ export function createTodayView({ openMemory, onChanged }) {
           class: 'input',
           id: 'note',
           'aria-labelledby': 'question',
+          placeholder: t().notePlaceholder,
           required: true,
           maxlength: 5000,
           value: state.draft.note,
           oninput: (event) => {
-            state.draft.note = event.target.value
+            const nextNote = event.target.value
+            if (nextNote !== '' && state.draft.date === null) {
+              state.draft.date = today.date
+              state.draft.promptQuestion = checkIn?.promptQuestion ?? null
+              state.draft.aiSummary = checkIn?.isSample ? null : (checkIn?.aiSummary ?? null)
+            } else if (nextNote === '') {
+              state.draft.date = null
+              state.draft.promptQuestion = null
+              state.draft.aiSummary = null
+            }
+            state.draft.note = nextNote
             button.disabled = !state.draft.note.trim()
             save()
           },
@@ -256,18 +284,19 @@ export function createTodayView({ openMemory, onChanged }) {
   }
 
   async function keepMemory(checkIn) {
-    const { note, tone } = state.draft
+    const { note, tone, date, promptQuestion, aiSummary } = state.draft
+    const hasPinnedDay = date !== null
     const { memory } = await api.addMemory({
       note,
       tone,
-      date: today.date,
-      promptQuestion: checkIn?.promptQuestion,
+      date: date ?? today.date,
+      promptQuestion: hasPinnedDay ? promptQuestion : checkIn?.promptQuestion,
       // The sample summary is fiction, so it never becomes part of the user's memory.
-      aiSummary: checkIn?.isSample ? null : checkIn?.aiSummary,
+      aiSummary: hasPinnedDay ? aiSummary : checkIn?.isSample ? null : checkIn?.aiSummary,
     })
     clearDraft()
     session.composerOpen = false
-    await onChanged()
+    await refreshSafely()
     document.getElementById('kept')?.focus({ preventScroll: true })
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
@@ -305,23 +334,27 @@ export function createTodayView({ openMemory, onChanged }) {
 
   function renderReflection() {
     const isKept = today.kind === 'kept'
-    const checkIn = openQuestionOf(today)
+    const carryOverDraft =
+      state.draft.note !== '' && state.draft.date !== null && state.draft.date !== today.date
+    const checkIn = carryOverDraft ? null : openQuestionOf(today)
     const wantsMore = session.composerOpen || state.draft.note !== ''
     const summary = session.summaryOpen
       ? summaryForm()
       : checkIn
         ? summaryCard(checkIn)
-        : !isKept && textButton('add-summary', t().addSummary, toggleSummary)
+        : !isKept && !carryOverDraft && textButton('add-summary', t().addSummary, toggleSummary)
 
     renderInto(
       reflection,
       isKept && keptSection(),
-      checkIn && summary,
-      checkIn && composer(checkIn, checkIn.promptQuestion),
-      !checkIn && !isKept && composer(null, t().openQuestion),
-      !checkIn && !isKept && summary,
-      !checkIn && isKept && wantsMore && composer(null, t().anotherQuestion),
-      !checkIn &&
+      carryOverDraft && composer(null, state.draft.promptQuestion || t().openQuestion),
+      !carryOverDraft && checkIn && summary,
+      !carryOverDraft && checkIn && composer(checkIn, checkIn.promptQuestion),
+      !carryOverDraft && !checkIn && !isKept && composer(null, t().openQuestion),
+      !carryOverDraft && !checkIn && !isKept && summary,
+      !carryOverDraft && !checkIn && isKept && wantsMore && composer(null, t().anotherQuestion),
+      !carryOverDraft &&
+        !checkIn &&
         isKept &&
         !wantsMore &&
         textButton('add-another', t().addAnother, () => {
