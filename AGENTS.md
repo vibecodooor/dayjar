@@ -4,7 +4,7 @@ Dayjar is a calm, local-first digital Memory Jar for daily mindfulness reflectio
 
 ## Architecture invariants
 
-- **Zero runtime dependencies**: Pure Node.js ESM (`>= 22.5`, tested on Node 26) using `node:sqlite`, `node:http`, `node:fs`, `node:path`, `node:crypto`, and `node:test`.
+- **Zero runtime dependencies**: Pure Node.js ESM (`>= 22.15`, tested on Node 26) using `node:sqlite`, `node:http`, `node:fs`, `node:path`, `node:crypto`, and `node:test`.
 - **Single source of truth**: Both the HTTP/PWA server (`src/http-server.mjs`) and the MCP stdio server (`src/mcp-server.mjs`) read and write the same SQLite database (`DAYJAR_DATA_DIR/dayjar.db`, default `~/.dayjar/dayjar.db`).
 - **Domain purity**: Keep domain types, validation, date math, rhythm calculation, and `TodayState` transitions in `src/domain.mjs` with zero HTTP/MCP/DOM dependencies.
 - **Boundary discipline**: Validate and normalize untrusted input at HTTP and MCP boundaries once; trust domain shapes inside.
