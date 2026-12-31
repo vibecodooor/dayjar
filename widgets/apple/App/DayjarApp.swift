@@ -41,7 +41,7 @@ struct SetupView: View {
         .foregroundStyle(Finish.paper.ink)
         .background(Finish.ground)
         .tint(Finish.paper.accent)
-        .environment(\.colorScheme, .light)
+        .preferredColorScheme(.light)
         .onChange(of: scenePhase) {
             // The first request fails while the system still asks for access to the local network.
             if scenePhase == .active, reading == .unreachable { connect() }

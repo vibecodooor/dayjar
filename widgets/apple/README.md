@@ -24,8 +24,8 @@ You need macOS 14 or iOS 17, [Xcode](https://developer.apple.com/xcode/) 16 or n
    ```
 
 2. Open `Dayjar.xcodeproj`. Under **Signing & Capabilities**, choose your team for both targets, `Dayjar` and `DayjarWidget`.
-3. Choose your Mac or your iPhone as the destination and press **Run**.
-4. In the app, enter the address of your Dayjar and press **Connect**. If you are asked for access to your local network, allow it.
+3. Choose your Mac or your iPhone as the destination and press **Run**. An iPhone needs Developer Mode, under **Settings › Privacy & Security**. With a free account, also trust yourself as the developer under **Settings › General › VPN & Device Management**.
+4. In the app, enter the address of your Dayjar and press **Connect**. If you are asked for access to your local network, allow it and press **Connect** again if Dayjar is still not reachable.
 5. Add the widget as the app describes. On the iPhone, paste the address into the widget's settings. On the Mac, `http://127.0.0.1:4180` is already filled in.
 
 Each widget has its own address and language, English or German.
@@ -40,7 +40,9 @@ Each widget has its own address and language, English or German.
 
 The [main README](../../README.md#iphone) explains how to make Dayjar reachable from your iPhone. Outside your home network the address has to start with `https`.
 
-The widget asks for new data about every 30 minutes and right after midnight. The system decides the exact moment. If your computer is off or out of reach, the widget says so and tries again after about 15 minutes. It never saves your memories on the device.
+The widget asks for new data about every 30 minutes and right after midnight. The system decides the exact moment. If your computer is off or out of reach, the widget says so and tries again after about 15 minutes.
+
+The app and the widget don't store your memories. The system keeps the current content of the widget so it can display it.
 
 ## Development
 
