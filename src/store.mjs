@@ -243,7 +243,7 @@ export class DayjarStore {
          AND (:tone IS NULL OR tone = :tone)
          AND (:includeSamples = 1 OR is_sample = 0)`
     // One statement, so a write from another process cannot come between the rows and their total.
-    // Search runs on the localized text, so it needs every row. SQLite reads -1 as no limit.
+    // SQLite reads -1 as no limit.
     const rows = this.#all(
       `SELECT *, CASE WHEN :limit >= 0 THEN (SELECT count(*) ${filtered}) END AS total
        ${filtered} ${NEWEST_FIRST} LIMIT :limit`,

@@ -228,13 +228,28 @@ export function createTodayView({ openMemory, onChanged }) {
       t().fold,
       h('kbd', { class: 'keys', 'aria-hidden': 'true' }, SUBMIT_KEYS),
     )
+    const tones = tonePicker({
+      name: 'tone',
+      selected: state.draft.tone,
+      onPick: (tone) => {
+        state.draft = { ...state.draft, tone }
+        save()
+      },
+    })
     const form = h(
       'form',
       {
         class: 'stack',
-        onsubmit: (event) => {
+        onsubmit: async (event) => {
           event.preventDefault()
-          submitWith(button, error, () => keepMemory(checkIn), errorText)
+          if (tones.disabled) return
+          tones.disabled = true
+          try {
+            await submitWith(button, error, () => keepMemory(checkIn), errorText)
+          } finally {
+            tones.disabled = false
+            button.disabled = !state.draft.note.trim()
+          }
         },
       },
       h(
@@ -268,7 +283,7 @@ export function createTodayView({ openMemory, onChanged }) {
               next.aiSummary = null
             }
             state.draft = next
-            button.disabled = !state.draft.note.trim()
+            button.disabled = tones.disabled || !nextNote.trim()
             save()
             if (nextNote === '' && wasPinned) {
               renderReflection()
@@ -282,14 +297,7 @@ export function createTodayView({ openMemory, onChanged }) {
           },
         }),
       ),
-      tonePicker({
-        name: 'tone',
-        selected: state.draft.tone,
-        onPick: (tone) => {
-          state.draft = { ...state.draft, tone }
-          save()
-        },
-      }),
+      tones,
       error,
       h('div', { class: 'row' }, button),
     )

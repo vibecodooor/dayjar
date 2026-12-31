@@ -124,6 +124,10 @@ The web app and the MCP server open the same database, so a summary that your AI
 
 `npm test` runs the tests. `node scripts/build-icons.mjs` redraws the app icons. [DESIGN.md](DESIGN.md) holds the visual rules and the HTTP API.
 
+### Optional browser check
+
+With Node.js 24.4 or newer and `playwright-core` installed, run `node scripts/check-reflections.mjs` to test saving and year changes in Chromium. Set `CHROMIUM_PATH` to use a local Chromium executable. If you installed Playwright outside the project, set `NODE_PATH` to its parent `node_modules` folder.
+
 ## License
 
 [MIT](LICENSE)
