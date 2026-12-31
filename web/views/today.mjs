@@ -1,7 +1,7 @@
 import { api } from '../api.mjs'
 import { autoGrow, h, renderInto } from '../dom.mjs'
 import { daysInYear, errorText, formatDate, longDate, shortDate, t } from '../i18n.mjs'
-import { createJar } from '../jar.mjs'
+import { SLOT_COUNT, createJar } from '../jar.mjs'
 import { field, foldedSlip, sampleMark, submitWith, tonePicker } from '../parts.mjs'
 import { clearDraft, clearSummary, save, session, state } from '../state.mjs'
 import { showToast } from '../toast.mjs'
@@ -17,6 +17,8 @@ function openQuestionOf({ checkIn, entries = [] }) {
   )
   return answered ? null : checkIn
 }
+
+const hasSummaryDraft = () => state.summary.summary !== '' || state.summary.question !== ''
 
 export function createTodayView({ openMemory, onChanged }) {
   let today
@@ -43,10 +45,11 @@ export function createTodayView({ openMemory, onChanged }) {
     if (drawing) return
     drawing = true
     try {
-      const { memory } = await api.draw({ year: memories.length > 0 ? today.year : null })
-      if (!memory) return
+      const { year } = today
+      const { memory } = await api.draw({ year: memories.length > 0 ? year : null })
+      if (!memory || today.year !== year || !root.isConnected) return
       await jar.lift(memory.id)
-      openMemory(memory, { year: memory.year })
+      if (today.year === year && root.isConnected) openMemory(memory, { year: memory.year })
     } catch (error) {
       showToast(t().offline, t().retry, drawMemory)
       if (!error.reason) throw error
@@ -151,8 +154,8 @@ export function createTodayView({ openMemory, onChanged }) {
     const error = h('p', { class: 'error', role: 'alert', hidden: true })
     const button = h('button', { class: 'button', 'data-kind': 'quiet' }, t().save)
     const keep = (key) => (event) => {
-      if (state.summary.date === null) state.summary.date = today.date
-      state.summary[key] = event.target.value
+      const date = hasSummaryDraft() && state.summary.date ? state.summary.date : today.date
+      state.summary = { ...state.summary, date, [key]: event.target.value }
       save()
     }
     return h(
@@ -165,12 +168,13 @@ export function createTodayView({ openMemory, onChanged }) {
             button,
             error,
             async () => {
+              const submitted = state.summary
               await api.saveSummary({
-                summary: state.summary.summary,
-                question: state.summary.question,
-                date: state.summary.date ?? today.date,
+                ...submitted,
+                date: submitted.date ?? today.date,
                 lang: state.lang,
               })
+              if (state.summary !== submitted) return refreshSafely()
               clearSummary()
               session.summaryOpen = false
               await refreshSafely()
@@ -253,16 +257,17 @@ export function createTodayView({ openMemory, onChanged }) {
               state.draft.date !== null &&
               (state.draft.date !== today.date ||
                 state.draft.promptQuestion !== (openQuestionOf(today)?.promptQuestion ?? null))
-            if (nextNote !== '' && state.draft.date === null) {
-              state.draft.date = today.date
-              state.draft.promptQuestion = checkIn?.promptQuestion ?? null
-              state.draft.aiSummary = checkIn?.isSample ? null : (checkIn?.aiSummary ?? null)
+            const next = { ...state.draft, note: nextNote }
+            if (nextNote !== '' && next.date === null) {
+              next.date = today.date
+              next.promptQuestion = checkIn?.promptQuestion ?? null
+              next.aiSummary = checkIn?.isSample ? null : (checkIn?.aiSummary ?? null)
             } else if (nextNote === '') {
-              state.draft.date = null
-              state.draft.promptQuestion = null
-              state.draft.aiSummary = null
+              next.date = null
+              next.promptQuestion = null
+              next.aiSummary = null
             }
-            state.draft.note = nextNote
+            state.draft = next
             button.disabled = !state.draft.note.trim()
             save()
             if (nextNote === '' && wasPinned) {
@@ -281,7 +286,7 @@ export function createTodayView({ openMemory, onChanged }) {
         name: 'tone',
         selected: state.draft.tone,
         onPick: (tone) => {
-          state.draft.tone = tone
+          state.draft = { ...state.draft, tone }
           save()
         },
       }),
@@ -292,7 +297,8 @@ export function createTodayView({ openMemory, onChanged }) {
   }
 
   async function keepMemory(checkIn) {
-    const { note, tone, date, promptQuestion, aiSummary } = state.draft
+    const submitted = state.draft
+    const { note, tone, date, promptQuestion, aiSummary } = submitted
     const hasPinnedDay = date !== null
     const { memory } = await api.addMemory({
       note,
@@ -302,6 +308,7 @@ export function createTodayView({ openMemory, onChanged }) {
       // The sample summary is fiction, so it never becomes part of the user's memory.
       aiSummary: hasPinnedDay ? aiSummary : checkIn?.isSample ? null : checkIn?.aiSummary,
     })
+    if (state.draft !== submitted) return refreshSafely()
     clearDraft()
     session.composerOpen = false
     shownKey = null
@@ -386,19 +393,19 @@ export function createTodayView({ openMemory, onChanged }) {
   async function load() {
     const request = (latest += 1)
     const nextToday = await api.today()
-    const list = await api.memories({ year: nextToday.year })
+    const list = await api.memories({ year: nextToday.year, limit: SLOT_COUNT })
     const key = JSON.stringify([state.lang, nextToday, list])
     if (request !== latest || key === shownKey) return
     shownKey = key
     today = nextToday
     memories = list.memories
-    jar.setMemories(memories, t().jarOf(memories.length, today.year))
+    jar.setMemories(memories, t().jarOf(list.total, today.year), list.total)
     renderStage(list.years.length > 0)
     renderReflection()
   }
 
   /** A new day must not replace the question under a draft. */
-  const canRefresh = () => state.draft.note === '' && !session.summaryOpen
+  const canRefresh = () => state.draft.note === '' && !(session.summaryOpen && hasSummaryDraft())
 
   return { root, load, canRefresh }
 }

@@ -225,8 +225,17 @@ const toUtc = (date) => new Date(`${date}T00:00:00Z`)
 export const formatDate = (date, options) =>
   new Intl.DateTimeFormat(t().locale, { timeZone: 'UTC', ...options }).format(toUtc(date))
 
-export const shortDate = (date) =>
-  formatDate(date, { weekday: 'short', month: 'short', day: 'numeric' })
+const shortDates = new Map()
+
+export function shortDate(date) {
+  const { locale } = t()
+  if (!shortDates.has(locale)) {
+    shortDates.set(locale, new Intl.DateTimeFormat(locale, {
+      timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric',
+    }))
+  }
+  return shortDates.get(locale).format(toUtc(date))
+}
 
 export const longDate = (date) => formatDate(date, { month: 'long', day: 'numeric', year: 'numeric' })
 

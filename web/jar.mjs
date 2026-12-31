@@ -2,7 +2,7 @@ const SVG = 'http://www.w3.org/2000/svg'
 
 // The heap has a fixed set of places. A memory keeps its place while the year
 // fills up, and from the 61st on the newest slip takes the place of the oldest.
-const SLOT_COUNT = 60
+export const SLOT_COUNT = 60
 const SLIP_WIDTH = 58
 const SLIP_HEIGHT = 31
 const FLOOR = 391
@@ -232,12 +232,14 @@ export function createJar({ onOpen, label }) {
     element.dataset.lid = lid
   }
 
-  function setMemories(memories, title) {
-    const oldestFirst = memories.toReversed()
-    const bySlot = new Map()
-    oldestFirst.forEach((memory, index) => bySlot.set(index % SLOT_COUNT, memory))
+  /** `memories` runs newest first and may leave out older ones. `total` counts those too. */
+  function setMemories(memories, title, total = memories.length) {
+    const bySlot = memories
+      .slice(0, SLOT_COUNT)
+      .map((memory, index) => [(total - 1 - index) % SLOT_COUNT, memory])
+      .sort(([a], [b]) => a - b)
     const focusedId = heap.contains(document.activeElement) && document.activeElement.dataset.id
-    shown = [...bySlot].map(([index, memory]) => ({ memory, slot: SLOTS[index] }))
+    shown = bySlot.map(([index, memory]) => ({ memory, slot: SLOTS[index] }))
     heap.replaceChildren(
       ...shown.map(({ memory, slot }) => {
         const slip = drawSlip(memory, slot)

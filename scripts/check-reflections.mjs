@@ -50,6 +50,12 @@ try {
     assert.equal(await field.inputValue(), nextText)
   }
 
+  await page.click('#draw')
+  await page.click('[data-tab="jar"]')
+  await page.waitForSelector('#search')
+  await page.waitForTimeout(1000)
+  assert.equal(await page.locator('dialog[open]').count(), 0)
+  await page.click('[data-tab="today"]')
   await page.click('#add-another')
   const note = page.locator('#note')
   await note.fill('The last sunset.')

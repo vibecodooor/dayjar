@@ -237,20 +237,30 @@ export class DayjarStore {
     lang = 'en',
   } = {}) {
     const needle = search && foldForSearch(search)
-    const matches = this.#all(
-      `SELECT * FROM memories
+    const filtered = `FROM memories
        WHERE (:year IS NULL OR CAST(substr(date, 1, 4) AS INTEGER) = :year)
          AND (:month IS NULL OR CAST(substr(date, 6, 2) AS INTEGER) = :month)
          AND (:tone IS NULL OR tone = :tone)
-         AND (:includeSamples = 1 OR is_sample = 0)
-       ${NEWEST_FIRST}`,
-      { year, month, tone, includeSamples: Number(includeSamples) },
+         AND (:includeSamples = 1 OR is_sample = 0)`
+    // One statement, so a write from another process cannot come between the rows and their total.
+    // Search runs on the localized text, so it needs every row. SQLite reads -1 as no limit.
+    const rows = this.#all(
+      `SELECT *, CASE WHEN :limit >= 0 THEN (SELECT count(*) ${filtered}) END AS total
+       ${filtered} ${NEWEST_FIRST} LIMIT :limit`,
+      {
+        year,
+        month,
+        tone,
+        includeSamples: Number(includeSamples),
+        limit: needle || limit === null ? -1 : limit,
+      },
     )
+    const matches = rows
       .map((row) => localizeMemory(toMemory(row), lang))
       .filter((memory) => !needle || matchesSearch(memory, needle))
     return {
-      memories: limit === null ? matches : matches.slice(0, limit),
-      total: matches.length,
+      memories: needle && limit !== null ? matches.slice(0, limit) : matches,
+      total: rows[0]?.total ?? matches.length,
       years: this.#all(
         'SELECT DISTINCT CAST(substr(date, 1, 4) AS INTEGER) AS year FROM memories ORDER BY year DESC',
       ).map((row) => row.year),

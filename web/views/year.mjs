@@ -33,11 +33,13 @@ export function createYearView({ openMemory }) {
     h('p', { class: 'small number' }, dateRange(review.firstDate, review.lastDate))
 
   async function unseal() {
+    const { year } = library
     jar.setLid('open')
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       await new Promise((resolve) => setTimeout(resolve, LID_MS))
     }
-    session.unsealed.add(library.year)
+    session.unsealed.add(year)
+    if (library.year !== year || !root.isConnected) return
     render()
     window.scrollTo({ top: 0 })
     root.querySelector('h1').focus({ preventScroll: true })
@@ -83,10 +85,11 @@ export function createYearView({ openMemory }) {
     if (drawing) return
     drawing = true
     try {
-      const { memory } = await api.draw({ year: library.year })
-      if (!memory) return
+      const { year } = library
+      const { memory } = await api.draw({ year })
+      if (!memory || library.year !== year || !root.isConnected) return
       await jar.lift(memory.id)
-      openMemory(memory, { year: library.year })
+      if (library.year === year && root.isConnected) openMemory(memory, { year })
     } catch (error) {
       showToast(t().offline, t().retry, draw)
       if (!error.reason) throw error
