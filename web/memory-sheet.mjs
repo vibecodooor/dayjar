@@ -174,11 +174,11 @@ export function createMemorySheet({ onChanged }) {
     form.querySelector('textarea').focus()
   }
 
-  async function refreshSafely() {
+  async function refreshSafely({ preserveToast = false } = {}) {
     try {
       await onChanged()
     } catch {
-      showToast(t().offline, t().retry, refreshSafely)
+      if (!preserveToast) showToast(t().offline, t().retry, refreshSafely)
     }
   }
 
@@ -203,7 +203,7 @@ export function createMemorySheet({ onChanged }) {
     }
     dialog.close()
     showToast(t().removed, t().undo, () => restore(removed))
-    await refreshSafely()
+    await refreshSafely({ preserveToast: true })
   }
 
   async function restore(removed) {

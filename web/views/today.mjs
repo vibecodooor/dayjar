@@ -55,11 +55,11 @@ export function createTodayView({ openMemory, onChanged }) {
     }
   }
 
-  async function refreshSafely() {
+  async function refreshSafely({ preserveToast = false } = {}) {
     try {
       await onChanged()
     } catch {
-      showToast(t().offline, t().retry, refreshSafely)
+      if (!preserveToast) showToast(t().offline, t().retry, refreshSafely)
     }
   }
 
@@ -80,7 +80,7 @@ export function createTodayView({ openMemory, onChanged }) {
       }
       await refreshSafely()
     })
-    await refreshSafely()
+    await refreshSafely({ preserveToast: true })
   }
 
   function renderStage(jarHasMemories) {
@@ -296,6 +296,8 @@ export function createTodayView({ openMemory, onChanged }) {
     })
     clearDraft()
     session.composerOpen = false
+    shownKey = null
+    renderReflection()
     await refreshSafely()
     document.getElementById('kept')?.focus({ preventScroll: true })
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -334,26 +336,30 @@ export function createTodayView({ openMemory, onChanged }) {
 
   function renderReflection() {
     const isKept = today.kind === 'kept'
-    const carryOverDraft =
-      state.draft.note !== '' && state.draft.date !== null && state.draft.date !== today.date
-    const checkIn = carryOverDraft ? null : openQuestionOf(today)
+    const openCheckIn = openQuestionOf(today)
+    const pinnedDraft =
+      state.draft.note !== '' &&
+      state.draft.date !== null &&
+      (state.draft.date !== today.date ||
+        state.draft.promptQuestion !== (openCheckIn?.promptQuestion ?? null))
+    const checkIn = pinnedDraft ? null : openCheckIn
     const wantsMore = session.composerOpen || state.draft.note !== ''
     const summary = session.summaryOpen
       ? summaryForm()
       : checkIn
         ? summaryCard(checkIn)
-        : !isKept && !carryOverDraft && textButton('add-summary', t().addSummary, toggleSummary)
+        : !isKept && !pinnedDraft && textButton('add-summary', t().addSummary, toggleSummary)
 
     renderInto(
       reflection,
       isKept && keptSection(),
-      carryOverDraft && composer(null, state.draft.promptQuestion || t().openQuestion),
-      !carryOverDraft && checkIn && summary,
-      !carryOverDraft && checkIn && composer(checkIn, checkIn.promptQuestion),
-      !carryOverDraft && !checkIn && !isKept && composer(null, t().openQuestion),
-      !carryOverDraft && !checkIn && !isKept && summary,
-      !carryOverDraft && !checkIn && isKept && wantsMore && composer(null, t().anotherQuestion),
-      !carryOverDraft &&
+      pinnedDraft && composer(null, state.draft.promptQuestion || t().openQuestion),
+      !pinnedDraft && checkIn && summary,
+      !pinnedDraft && checkIn && composer(checkIn, checkIn.promptQuestion),
+      !pinnedDraft && !checkIn && !isKept && composer(null, t().openQuestion),
+      !pinnedDraft && !checkIn && !isKept && summary,
+      !pinnedDraft && !checkIn && isKept && wantsMore && composer(null, t().anotherQuestion),
+      !pinnedDraft &&
         !checkIn &&
         isKept &&
         !wantsMore &&
