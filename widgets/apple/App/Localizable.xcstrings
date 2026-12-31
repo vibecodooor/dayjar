@@ -1,0 +1,76 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Address of your Dayjar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse deines Dayjar"
+          }
+        }
+      }
+    },
+    "Connect": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinden"
+          }
+        }
+      }
+    },
+    "Control-click the desktop, choose Edit Widgets and add Dayjar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke mit gedrückter Ctrl-Taste auf den Schreibtisch, wähle „Widgets bearbeiten“ und füge Dayjar hinzu."
+          }
+        }
+      }
+    },
+    "Copy address": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse kopieren"
+          }
+        }
+      }
+    },
+    "To change the address or language, Control-click the widget and choose Edit Widget.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse und Sprache änderst du mit einem Ctrl-Klick auf das Widget unter „Widget bearbeiten“."
+          }
+        }
+      }
+    },
+    "Touch and hold the Home Screen, tap Edit, then Add Widget, and choose Dayjar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte den Home-Bildschirm gedrückt, tippe auf „Bearbeiten“, dann auf „Widget hinzufügen“, und wähle Dayjar."
+          }
+        }
+      }
+    },
+    "Touch and hold the widget, tap Edit Widget and paste the address. You can also choose the language there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte das Widget gedrückt, tippe auf „Widget bearbeiten“ und setze die Adresse ein. Dort wählst du auch die Sprache."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

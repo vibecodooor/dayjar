@@ -1,0 +1,5 @@
+// Put your own values in Local.xcconfig, which Git ignores.
+DAYJAR_BUNDLE_ID = com.example.dayjar
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

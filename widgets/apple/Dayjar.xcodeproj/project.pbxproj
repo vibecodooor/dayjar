@@ -1,0 +1,650 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		035A23061A7916A9790E6C85 /* JarClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE4A960F2B6B4E6E1D9A937 /* JarClient.swift */; };
+		0FACB485C8D086349B0E7E97 /* JarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 599A27EE7AC83BE102DE9840 /* JarView.swift */; };
+		130BE1C78947B17DB2ABB5BA /* JarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 599A27EE7AC83BE102DE9840 /* JarView.swift */; };
+		27707A46BA294574D76B0F9A /* Finish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 482854987E018860A1072991 /* Finish.swift */; };
+		2D6984406C8DE3A2017D86C9 /* RefreshSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5CA112EC545FC394D51D51 /* RefreshSchedule.swift */; };
+		318515E6001E9517BFF0AAD2 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA6D109200CC14EE803F7BA /* Language.swift */; };
+		3B33FB089466FAE456712D21 /* DayjarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277D2AD7EFAC0C8DCD525194 /* DayjarApp.swift */; };
+		48B41E5259D4826A76F1E718 /* SlipHeap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40A0D74F8972846323EB7358 /* SlipHeap.swift */; };
+		4A8BA522FCD909EF04969AA8 /* Day.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA968A1B7491658B6EFC10C0 /* Day.swift */; };
+		4C4E875B556CE3148167D41F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B8FD0F0E1588372ADF9353DA /* Localizable.xcstrings */; };
+		506CB5CBEA8A754CAD0D6ACF /* JarClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE4A960F2B6B4E6E1D9A937 /* JarClient.swift */; };
+		539F7E4EBE9E394719B6B1D8 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA6D109200CC14EE803F7BA /* Language.swift */; };
+		5C66D0024508B1EFC20B5707 /* DayjarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B55E9C29BDC5A2E5CAACB5F /* DayjarWidget.swift */; };
+		6102DE35DA6536BC5223E33C /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA6D109200CC14EE803F7BA /* Language.swift */; };
+		69783578D8381B9656D50E75 /* Day.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA968A1B7491658B6EFC10C0 /* Day.swift */; };
+		748B988C7C62FC3E09AF1863 /* Finish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 482854987E018860A1072991 /* Finish.swift */; };
+		766F2B024DA52DDF3EA496F7 /* JarClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE4A960F2B6B4E6E1D9A937 /* JarClient.swift */; };
+		8E2E3F5F89542F9D3ED6AFBA /* JarAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2714107B5FC97487A06E38E2 /* JarAddress.swift */; };
+		9259F3F010604665A6BC8F95 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9734E5999B1CDB9140A7258B /* Assets.xcassets */; };
+		96B2319507FF6CD7E2EE2AE2 /* RefreshSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5CA112EC545FC394D51D51 /* RefreshSchedule.swift */; };
+		9FF172C1E5554FBFAC542DA7 /* Day.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA968A1B7491658B6EFC10C0 /* Day.swift */; };
+		A00E06BED22CF987A7AAF8CE /* RefreshSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5CA112EC545FC394D51D51 /* RefreshSchedule.swift */; };
+		A10E03DFF378F2AF7C2ACC93 /* DayjarWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBCDE1D70C1E889DC2699C83 /* DayjarWidgetView.swift */; };
+		A4A72F754E82DCBCBDDEBC2B /* SlipHeap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40A0D74F8972846323EB7358 /* SlipHeap.swift */; };
+		B7CF9A75FBE62501D57CBCA5 /* DayjarWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBCDE1D70C1E889DC2699C83 /* DayjarWidgetView.swift */; };
+		BA50DAFC164C4802FE2983FA /* SlipHeap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40A0D74F8972846323EB7358 /* SlipHeap.swift */; };
+		BF144B077463E34D8B6684AC /* DayjarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA05F9A5E2D8AE49FF6D4CE /* DayjarTests.swift */; };
+		C00275232041BCB03D3E0BDC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 884B82CED9376AD525758C1E /* Localizable.xcstrings */; };
+		C3D8DF3BB4154BCBF34C74B4 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 59BE830A4389576060929523 /* InfoPlist.xcstrings */; };
+		DA5EEBABC75C284B6930D26B /* Finish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 482854987E018860A1072991 /* Finish.swift */; };
+		EA5E1E061C2900A6067C5E06 /* JarAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2714107B5FC97487A06E38E2 /* JarAddress.swift */; };
+		EBC80140EF8BA5B2BBAA75E6 /* DayjarWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E4DA33EDECB195D5B9B6FF0E /* DayjarWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EE4291D87D06BA6A7DD04A89 /* JarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 599A27EE7AC83BE102DE9840 /* JarView.swift */; };
+		FCCF38D1B6CEAE14E970F3A8 /* DayjarWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBCDE1D70C1E889DC2699C83 /* DayjarWidgetView.swift */; };
+		FEB561018BA2E234E4E20223 /* JarAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2714107B5FC97487A06E38E2 /* JarAddress.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DC1170EACC50B4C60C4E1EF1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FF1A9054311F8D4D7E77B965 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 271F8C881F3FC36506A3A49F;
+			remoteInfo = DayjarWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		ECAA2E6F8DCCEA66C741D706 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				EBC80140EF8BA5B2BBAA75E6 /* DayjarWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0117DCE648EF4EE0544DA25A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0A4A0F7E415CF77A48C804C8 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		0B1687AF68065A55E5441909 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		18769666D46E420382065F4B /* Dayjar.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Dayjar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2714107B5FC97487A06E38E2 /* JarAddress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarAddress.swift; sourceTree = "<group>"; };
+		277D2AD7EFAC0C8DCD525194 /* DayjarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayjarApp.swift; sourceTree = "<group>"; };
+		2E38BD7BAF2768B66A3BF4A7 /* DayjarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DayjarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		40A0D74F8972846323EB7358 /* SlipHeap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlipHeap.swift; sourceTree = "<group>"; };
+		482854987E018860A1072991 /* Finish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Finish.swift; sourceTree = "<group>"; };
+		4CA6D109200CC14EE803F7BA /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
+		599A27EE7AC83BE102DE9840 /* JarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarView.swift; sourceTree = "<group>"; };
+		59BE830A4389576060929523 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		5B55E9C29BDC5A2E5CAACB5F /* DayjarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayjarWidget.swift; sourceTree = "<group>"; };
+		884B82CED9376AD525758C1E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		9734E5999B1CDB9140A7258B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9D5CA112EC545FC394D51D51 /* RefreshSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshSchedule.swift; sourceTree = "<group>"; };
+		B8FD0F0E1588372ADF9353DA /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		BA968A1B7491658B6EFC10C0 /* Day.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Day.swift; sourceTree = "<group>"; };
+		BAA05F9A5E2D8AE49FF6D4CE /* DayjarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayjarTests.swift; sourceTree = "<group>"; };
+		CBCDE1D70C1E889DC2699C83 /* DayjarWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayjarWidgetView.swift; sourceTree = "<group>"; };
+		DFE4A960F2B6B4E6E1D9A937 /* JarClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarClient.swift; sourceTree = "<group>"; };
+		E4DA33EDECB195D5B9B6FF0E /* DayjarWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DayjarWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0829B9AFFE3765AE4498C3CD /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				BA968A1B7491658B6EFC10C0 /* Day.swift */,
+				CBCDE1D70C1E889DC2699C83 /* DayjarWidgetView.swift */,
+				482854987E018860A1072991 /* Finish.swift */,
+				2714107B5FC97487A06E38E2 /* JarAddress.swift */,
+				DFE4A960F2B6B4E6E1D9A937 /* JarClient.swift */,
+				599A27EE7AC83BE102DE9840 /* JarView.swift */,
+				4CA6D109200CC14EE803F7BA /* Language.swift */,
+				9D5CA112EC545FC394D51D51 /* RefreshSchedule.swift */,
+				40A0D74F8972846323EB7358 /* SlipHeap.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		24C64ED6BBDEA2F726653031 = {
+			isa = PBXGroup;
+			children = (
+				F3C09ED0258B3CB8CEB002E2 /* App */,
+				4189560CB1861ECA1CFF6903 /* apple */,
+				0829B9AFFE3765AE4498C3CD /* Shared */,
+				D3D5569A3CD5CEC5980366AB /* Tests */,
+				99877D1F38A4269E52A0EC17 /* Widget */,
+				C9E2A0815D822828937740AC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4189560CB1861ECA1CFF6903 /* apple */ = {
+			isa = PBXGroup;
+			children = (
+				0A4A0F7E415CF77A48C804C8 /* Config.xcconfig */,
+			);
+			name = apple;
+			path = .;
+			sourceTree = "<group>";
+		};
+		99877D1F38A4269E52A0EC17 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				5B55E9C29BDC5A2E5CAACB5F /* DayjarWidget.swift */,
+				0117DCE648EF4EE0544DA25A /* Info.plist */,
+				884B82CED9376AD525758C1E /* Localizable.xcstrings */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		C9E2A0815D822828937740AC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				18769666D46E420382065F4B /* Dayjar.app */,
+				2E38BD7BAF2768B66A3BF4A7 /* DayjarTests.xctest */,
+				E4DA33EDECB195D5B9B6FF0E /* DayjarWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D3D5569A3CD5CEC5980366AB /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				BAA05F9A5E2D8AE49FF6D4CE /* DayjarTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		F3C09ED0258B3CB8CEB002E2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				9734E5999B1CDB9140A7258B /* Assets.xcassets */,
+				277D2AD7EFAC0C8DCD525194 /* DayjarApp.swift */,
+				0B1687AF68065A55E5441909 /* Info.plist */,
+				59BE830A4389576060929523 /* InfoPlist.xcstrings */,
+				B8FD0F0E1588372ADF9353DA /* Localizable.xcstrings */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		271F8C881F3FC36506A3A49F /* DayjarWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B46BCC4A6355049C09F0DB2 /* Build configuration list for PBXNativeTarget "DayjarWidget" */;
+			buildPhases = (
+				BF16D7360A40D139924D2731 /* Sources */,
+				0B4C8562FB5148E1995D5F9B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DayjarWidget;
+			packageProductDependencies = (
+			);
+			productName = DayjarWidget;
+			productReference = E4DA33EDECB195D5B9B6FF0E /* DayjarWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8117BD407604F2313944AFF8 /* DayjarTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 25CCF1912D108623C1DEE9E9 /* Build configuration list for PBXNativeTarget "DayjarTests" */;
+			buildPhases = (
+				5AD7C8BA727834A5CCB0C766 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DayjarTests;
+			packageProductDependencies = (
+			);
+			productName = DayjarTests;
+			productReference = 2E38BD7BAF2768B66A3BF4A7 /* DayjarTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C3E85629339A2E33BC2F981E /* Dayjar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7F73E3DA5B3826C367AF121 /* Build configuration list for PBXNativeTarget "Dayjar" */;
+			buildPhases = (
+				64220748FE451F16B547D38A /* Sources */,
+				5B061E4F17AA1B9C6B2CE531 /* Resources */,
+				ECAA2E6F8DCCEA66C741D706 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8E80ABF293466B6EC1CAE081 /* PBXTargetDependency */,
+			);
+			name = Dayjar;
+			packageProductDependencies = (
+			);
+			productName = Dayjar;
+			productReference = 18769666D46E420382065F4B /* Dayjar.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FF1A9054311F8D4D7E77B965 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					271F8C881F3FC36506A3A49F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					8117BD407604F2313944AFF8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					C3E85629339A2E33BC2F981E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = DBD76E21F223F4228C4A21A3 /* Build configuration list for PBXProject "Dayjar" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				de,
+				en,
+			);
+			mainGroup = 24C64ED6BBDEA2F726653031;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C9E2A0815D822828937740AC /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C3E85629339A2E33BC2F981E /* Dayjar */,
+				271F8C881F3FC36506A3A49F /* DayjarWidget */,
+				8117BD407604F2313944AFF8 /* DayjarTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0B4C8562FB5148E1995D5F9B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00275232041BCB03D3E0BDC /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B061E4F17AA1B9C6B2CE531 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9259F3F010604665A6BC8F95 /* Assets.xcassets in Resources */,
+				C3D8DF3BB4154BCBF34C74B4 /* InfoPlist.xcstrings in Resources */,
+				4C4E875B556CE3148167D41F /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5AD7C8BA727834A5CCB0C766 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69783578D8381B9656D50E75 /* Day.swift in Sources */,
+				BF144B077463E34D8B6684AC /* DayjarTests.swift in Sources */,
+				B7CF9A75FBE62501D57CBCA5 /* DayjarWidgetView.swift in Sources */,
+				27707A46BA294574D76B0F9A /* Finish.swift in Sources */,
+				FEB561018BA2E234E4E20223 /* JarAddress.swift in Sources */,
+				506CB5CBEA8A754CAD0D6ACF /* JarClient.swift in Sources */,
+				EE4291D87D06BA6A7DD04A89 /* JarView.swift in Sources */,
+				539F7E4EBE9E394719B6B1D8 /* Language.swift in Sources */,
+				96B2319507FF6CD7E2EE2AE2 /* RefreshSchedule.swift in Sources */,
+				48B41E5259D4826A76F1E718 /* SlipHeap.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		64220748FE451F16B547D38A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A8BA522FCD909EF04969AA8 /* Day.swift in Sources */,
+				3B33FB089466FAE456712D21 /* DayjarApp.swift in Sources */,
+				FCCF38D1B6CEAE14E970F3A8 /* DayjarWidgetView.swift in Sources */,
+				DA5EEBABC75C284B6930D26B /* Finish.swift in Sources */,
+				8E2E3F5F89542F9D3ED6AFBA /* JarAddress.swift in Sources */,
+				035A23061A7916A9790E6C85 /* JarClient.swift in Sources */,
+				130BE1C78947B17DB2ABB5BA /* JarView.swift in Sources */,
+				318515E6001E9517BFF0AAD2 /* Language.swift in Sources */,
+				A00E06BED22CF987A7AAF8CE /* RefreshSchedule.swift in Sources */,
+				A4A72F754E82DCBCBDDEBC2B /* SlipHeap.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF16D7360A40D139924D2731 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9FF172C1E5554FBFAC542DA7 /* Day.swift in Sources */,
+				5C66D0024508B1EFC20B5707 /* DayjarWidget.swift in Sources */,
+				A10E03DFF378F2AF7C2ACC93 /* DayjarWidgetView.swift in Sources */,
+				748B988C7C62FC3E09AF1863 /* Finish.swift in Sources */,
+				EA5E1E061C2900A6067C5E06 /* JarAddress.swift in Sources */,
+				766F2B024DA52DDF3EA496F7 /* JarClient.swift in Sources */,
+				0FACB485C8D086349B0E7E97 /* JarView.swift in Sources */,
+				6102DE35DA6536BC5223E33C /* Language.swift in Sources */,
+				2D6984406C8DE3A2017D86C9 /* RefreshSchedule.swift in Sources */,
+				BA50DAFC164C4802FE2983FA /* SlipHeap.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8E80ABF293466B6EC1CAE081 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 271F8C881F3FC36506A3A49F /* DayjarWidget */;
+			targetProxy = DC1170EACC50B4C60C4E1EF1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		120C39EF2638397847A676B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0A4A0F7E415CF77A48C804C8 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		24AD2FF37F650083DD33A8E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYJAR_BUNDLE_ID).tests";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		2C6B8B37D59F17CE54499637 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Mac.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYJAR_BUNDLE_ID)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6578F330394DCC800197AAB2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Mac.entitlements;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYJAR_BUNDLE_ID).widget";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7E23C3177DEE9469CA349143 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYJAR_BUNDLE_ID).tests";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DC07CA8CC18336C320C6CE6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0A4A0F7E415CF77A48C804C8 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		E0A4D74C64897A625E0CFD33 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Mac.entitlements;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYJAR_BUNDLE_ID).widget";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EFEB73EE13831807B7E172FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Mac.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DAYJAR_BUNDLE_ID)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		25CCF1912D108623C1DEE9E9 /* Build configuration list for PBXNativeTarget "DayjarTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E23C3177DEE9469CA349143 /* Debug */,
+				24AD2FF37F650083DD33A8E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4B46BCC4A6355049C09F0DB2 /* Build configuration list for PBXNativeTarget "DayjarWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0A4D74C64897A625E0CFD33 /* Debug */,
+				6578F330394DCC800197AAB2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DBD76E21F223F4228C4A21A3 /* Build configuration list for PBXProject "Dayjar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC07CA8CC18336C320C6CE6C /* Debug */,
+				120C39EF2638397847A676B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E7F73E3DA5B3826C367AF121 /* Build configuration list for PBXNativeTarget "Dayjar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EFEB73EE13831807B7E172FF /* Debug */,
+				2C6B8B37D59F17CE54499637 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FF1A9054311F8D4D7E77B965 /* Project object */;
+}
