@@ -80,6 +80,27 @@ describe('memories', () => {
     assert.deepEqual(limited.years, [2026, 2025])
   })
 
+  test('a limited list keeps the newest first and counts every match', () => {
+    for (const date of ['2025-03-01', '2026-03-01', '2026-03-02', '2026-04-01']) {
+      add({ note: `Early ${date}`, date, tone: 'proud' })
+      add({ note: `Late ${date}`, date, tone: 'proud' })
+    }
+    add({ note: 'Calm', date: '2026-03-03', tone: 'calm' })
+    const list = (query) => {
+      const { memories, total } = store.listMemories(query)
+      return [memories.map(({ note }) => note), total]
+    }
+    assert.deepEqual(list({ limit: 3 }), [['Late 2026-04-01', 'Early 2026-04-01', 'Calm'], 9])
+    assert.deepEqual(list({ year: 2026, limit: 1 }), [['Late 2026-04-01'], 7])
+    assert.deepEqual(list({ month: 3, tone: 'proud', limit: 3 }), [
+      ['Late 2026-03-02', 'Early 2026-03-02', 'Late 2026-03-01'],
+      6,
+    ])
+    assert.deepEqual(list({ search: 'early', limit: 1 }), [['Early 2026-04-01'], 4])
+    assert.deepEqual(list({ year: 2024, limit: 5 }), [[], 0])
+    assert.equal(list({ limit: 50 })[0].length, 9)
+  })
+
   test('search ignores case and accents and treats % as text', () => {
     add({ note: 'Übung macht müde' })
     add({ note: 'Battery at 100% again', tags: ['Phone'] })
@@ -210,6 +231,7 @@ describe('samples', () => {
     store.seedIfFresh(today)
     assert.equal(store.listMemories({ search: 'balkon', lang: 'de' }).total, 1)
     assert.equal(store.listMemories({ search: 'balkon', lang: 'en' }).total, 0)
+    assert.equal(store.listMemories({ search: 'balkon', lang: 'de', limit: 1 }).memories.length, 1)
     const english = store.listMemories({ lang: 'en' }).memories
     const german = store.listMemories({ lang: 'de' }).memories
     english.forEach((memory, index) => {
@@ -226,6 +248,8 @@ describe('samples', () => {
     store.seedIfFresh(today)
     add({ note: 'Mine.' })
     assert.equal(store.listMemories({ includeSamples: false }).total, 1)
+    assert.equal(store.listMemories({ includeSamples: false, limit: 1 }).total, 1)
+    assert.equal(store.listMemories({ limit: 1 }).total, 15)
     assert.equal(store.getYearReview(2026, { includeSamples: false }).totalMemories, 1)
     assert.equal(store.getYearReview(2026).totalMemories, 15)
   })
