@@ -371,7 +371,7 @@ export function createTodayView({ openMemory, onChanged }) {
       ? summaryForm()
       : checkIn
         ? summaryCard(checkIn)
-        : !isKept && !pinnedDraft && textButton('add-summary', t().addSummary, toggleSummary)
+        : !today.checkIn && !pinnedDraft && textButton('add-summary', t().addSummary, toggleSummary)
 
     renderInto(
       reflection,
@@ -380,7 +380,7 @@ export function createTodayView({ openMemory, onChanged }) {
       !pinnedDraft && checkIn && summary,
       !pinnedDraft && checkIn && composer(checkIn, checkIn.promptQuestion),
       !pinnedDraft && !checkIn && !isKept && composer(null, t().openQuestion),
-      !pinnedDraft && !checkIn && !isKept && summary,
+      !pinnedDraft && !checkIn && summary,
       !pinnedDraft && !checkIn && isKept && wantsMore && composer(null, t().anotherQuestion),
       !pinnedDraft &&
         !checkIn &&
